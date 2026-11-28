@@ -62,6 +62,7 @@
 		DBB366AD274E6C39001CB47A /* BackupPersonsToJsonBackupFileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB366AC274E6C39001CB47A /* BackupPersonsToJsonBackupFileView.swift */; };
 		DBB366AF274E6CB3001CB47A /* BackupPersonsToJsonBackupFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB366AE274E6CB3001CB47A /* BackupPersonsToJsonBackupFile.swift */; };
 		DBB4B38527141B9D00618F17 /* CloudPersonHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB4B38427141B9D00618F17 /* CloudPersonHelper.swift */; };
+		DBB6571930BAB31400D68B14 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = DB01A83E2726C3D1007721E1 /* Localizable.strings */; };
 		DBB872DE2716C70F00A3516B /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = DBB872DD2716C70F00A3516B /* Launch Screen.storyboard */; };
 		DBB952AD2752216C009A0181 /* UpdateUserRecordsFromJsonBackupFileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB952AC2752216C009A0181 /* UpdateUserRecordsFromJsonBackupFileView.swift */; };
 		DBB952AF275221AD009A0181 /* UpdateUserRecordsFromJsonBackupFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB952AE275221AD009A0181 /* UpdateUserRecordsFromJsonBackupFile.swift */; };
@@ -553,6 +554,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DBB6571930BAB31400D68B14 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
