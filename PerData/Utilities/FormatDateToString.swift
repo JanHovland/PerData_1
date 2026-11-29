@@ -85,3 +85,26 @@ func FormatDateToString(date: Date, format: String, timeZoneIdentifier: String? 
     
     return formatter.string(from: date)
 }
+
+
+extension Date {
+    func adding(seconds: Int) -> Date {
+        Calendar.current.date(byAdding: .second, value: seconds, to: self)!
+    }
+
+    func adding(minutes: Int) -> Date {
+        Calendar.current.date(byAdding: .minute, value: minutes, to: self)!
+    }
+
+    func adding(hours: Int) -> Date {
+        Calendar.current.date(byAdding: .hour, value: hours, to: self)!
+    }
+
+    func adding(days: Int) -> Date {
+        Calendar.current.date(byAdding: .day, value: days, to: self)!
+    }
+
+    func localOffset() -> Int {
+        Calendar.current.timeZone.secondsFromGMT()
+    }
+}
