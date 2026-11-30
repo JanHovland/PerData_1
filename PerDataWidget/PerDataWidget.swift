@@ -63,65 +63,101 @@ struct SimpleEntry: TimelineEntry {
 
 struct PerDataWidgetEntryView: View {
     var entry: Provider.Entry
+    @Environment(\.widgetFamily) private var family
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            let month = FormatDateToString(date: entry.date.adding(days: 1), format: "MMMM", timeZoneIdentifier: "Europe/Oslo")
-
-            HStack(spacing: 0) {
-                let b = String(localized: "Birthdays in ")
-                Text("\(b)\(month)")
-                    .font(.headline)
+            
+            
+            // Her velges det hvordan den enkelte .family skal vises
+            switch family {
+            case .systemSmall:
+                smallView
+                
+            case .systemMedium:
+                mediumView
+                
+            case .systemLarge:
+                largeView
+                
+            default:
+                smallView
             }
-            if entry.birthdays.isEmpty {
-                Text("No birthdays")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            } else {
-                // Show up to 4 names to fit in small widgets
-                ForEach(entry.birthdays.prefix(4), id: \.name) { item in
-                    let a = FormatDateToString(date: item.date,
-                                               format: "dd",
-                                               timeZoneIdentifier: "Europe/Oslo")
-                    let d = FormatDateToString(date: item.date,
-                                               format: a.contains("0") ? "EEEE  d." : "EEEE d.",
-                                               timeZoneIdentifier: "Europe/Oslo")
+         
 
-                    let calculatedAge = age(birthday: item.date)
+            
+            
+//            let month = FormatDateToString(date: entry.date.adding(days: 1), format: "MMMM", timeZoneIdentifier: "Europe/Oslo")
+//
+//            HStack(spacing: 0) {
+//                let b = String(localized: "Birthdays in ")
+//                Text("\(b)\(month)")
+//                    .font(.headline)
+//            }
+//            if entry.birthdays.isEmpty {
+//                Text("No birthdays")
+//                    .font(.footnote)
+//                    .foregroundStyle(.secondary)
+//            } else {
+//                // Show up to 4 names to fit in small widgets
+//                ForEach(entry.birthdays.prefix(4), id: \.name) { item in
+//                    let a = FormatDateToString(date: item.date,
+//                                               format: "dd",
+//                                               timeZoneIdentifier: "Europe/Oslo")
+//                    let d = FormatDateToString(date: item.date,
+//                                               format: a.contains("0") ? "EEEE  d." : "EEEE d.",
+//                                               timeZoneIdentifier: "Europe/Oslo")
+//
+//                    let calculatedAge = age(birthday: item.date)
+//
+//                    HStack(spacing: 20) {
+//                        HStack {
+//                            Text("\(item.name)")
+//                                .font(.footnote)
+//                            Spacer()
+//                        }
+//                        HStack(alignment: .center) {
+//                            Text("\(calculatedAge)")
+//                                .font(.footnote).monospaced()
+//                        }
+//                        .frame(width: 35)
+//                        HStack(alignment: .center) {
+//                            Text(d)
+//                                .font(.footnote)
+//                        }
+//                    }
+//                }
+//                if entry.birthdays.count > 2 {
+//                    Text("+\(entry.birthdays.count - 2) \(String(localized: "more"))")
+//                        .font(.footnote)
+//                        .foregroundStyle(.secondary)
+//                }
+//            }
+//            Spacer(minLength: 0)
 
-                    HStack(spacing: 20) {
-                        HStack {
-                            Text("\(item.name)")
-                                .font(.footnote)
-                            Spacer()
-                        }
-                        HStack(alignment: .center) {
-                            Text("\(calculatedAge)")
-                                .font(.footnote).monospaced()
-                        }
-                        .frame(width: 35)
-                        HStack(alignment: .center) {
-                            Text(d)
-                                .font(.footnote)
-                        }
-                    }
-                }
-                if entry.birthdays.count > 2 {
-                    Text("+\(entry.birthdays.count - 2) \(String(localized: "more"))")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            Spacer(minLength: 0)
         }
-        //
-        // Setter min egen bakgrunn
-        //
+        .font(.footnote)
         .containerBackground(for: .widget) {
             Color.blue.opacity(0.50)
         }
-        .padding()
     }
+    
+    @ViewBuilder
+    private var smallView: some View {
+        Text("small")
+    }
+    
+    @ViewBuilder
+    private var mediumView: some View {
+        Text("medium")
+    }
+    
+    @ViewBuilder
+    private var largeView: some View {
+        Text("large")
+    }
+    
+
 }
 
 struct PerDataWidget: Widget {
@@ -131,15 +167,12 @@ struct PerDataWidget: Widget {
         AppIntentConfiguration(kind: kind,
                                intent: ConfigurationAppIntent.self,
                                provider: Provider())
-        { entry in PerDataWidgetEntryView(entry: entry)
-            //
-            // Fjerner system bakgrunn
-            //
-            // .containerBackground(.fill.tertiary, for: .widget)
-            //
-        }
-        .configurationDisplayName("Birthdays in November")
-        .description("Shows people who have birthdays in November.")
+        { entry in PerDataWidgetEntryView(entry: entry) }
+        .supportedFamilies(
+            [.systemSmall,
+             .systemMedium,
+             .systemLarge]
+        )
     }
 }
 
