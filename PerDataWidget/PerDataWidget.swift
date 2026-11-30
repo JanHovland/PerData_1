@@ -162,3 +162,4 @@ func age(birthday: Date) -> Int {
     let yearBirth = Calendar.current.component(.year, from: birthday)
     return yearNow - yearBirth
 }
+
