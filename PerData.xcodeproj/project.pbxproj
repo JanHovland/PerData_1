@@ -393,10 +393,10 @@
 		DBE25B50270C556200AE255B = {
 			isa = PBXGroup;
 			children = (
-				DB95D17430B99CF700B21F2A /* PerDataWidgetExtension.entitlements */,
-				DB95CDEE30B9956600B21F2A /* PerDataWidget */,
 				DBE25B6B270C55C500AE255B /* Frameworks */,
 				DBE25B5B270C556200AE255B /* PerData */,
+				DB95CDEE30B9956600B21F2A /* PerDataWidget */,
+				DB95D17430B99CF700B21F2A /* PerDataWidgetExtension.entitlements */,
 				DBE25B5A270C556200AE255B /* Products */,
 				DBD4AA9030A1D255007C8F88 /* Schema */,
 			);

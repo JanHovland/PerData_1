@@ -45,12 +45,12 @@ struct Provider: AppIntentTimelineProvider {
 
     private static func birthdaysSorted(from people: [Person]) -> [(name: String, date: Date)] {
         let cal = Calendar.current
-        let targetMonth = cal.component(.month, from: Date().adding(days: -60))
+        let targetMonth = cal.component(.month, from: Date().adding(days: -30))
         return people
             .filter { cal.component(.month, from: $0.dateOfBirth) == targetMonth }
             .sorted { lhs, rhs in
-                if lhs.dateOfBirth != rhs.dateOfBirth {
-                    return lhs.dateOfBirth > rhs.dateOfBirth
+                if lhs.dateMonthDay != rhs.dateMonthDay {
+                    return lhs.dateMonthDay < rhs.dateMonthDay
                 }
                 return lhs.firstName.localizedCaseInsensitiveCompare(rhs.firstName) == .orderedAscending
             }
@@ -70,8 +70,6 @@ struct PerDataWidgetEntryView : View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            let month = Calendar.current.component(.month, from: Date().adding(days: -60))
-            let monthName = getMonthName(month: month)
             HStack (spacing: 0) {
                 Text("Birthdays")
                     .font(.headline)
@@ -83,17 +81,48 @@ struct PerDataWidgetEntryView : View {
             } else {
                 // Show up to 4 names to fit in small widgets
                 ForEach(entry.birthdays.prefix(4), id: \.name) { item in
+                    
+                    let a = FormatDateToString(date: item.date,
+                                               format: "dd",
+                                               timeZoneIdentifier: "Europe/Oslo")
                     let d = FormatDateToString(date: item.date,
-                                               format: "EEEE d. MMM",
-                                               timeZoneIdentifier: "")
-                 
+                                               format: a.contains("0") ? "EEEE  d. MMM" : "EEEE d. MMM",
+                                               timeZoneIdentifier: "Europe/Oslo")
+                    
+//                        Grid {
+//                            
+//                            GridRow {
+//                                Text("• \(item.name)")
+//                            }
+//                            .gridColumnAlignment(.leading)
+//                            
+//                            GridRow {
+//                                Text(d)
+//                                
+//                            }
+//                            .gridColumnAlignment(.trailing)
+//                            
+//                        }
+//                        .font(.footnote)
+
                     HStack {
-                        Text("• \(item.name)")
-                            .font(.footnote)
                         
-                        Text(d)
+                        HStack {
+                            Text("• \(item.name)")
+                                .font(.footnote)
+                            
+                            Spacer()
+                            
+                        }
+                        HStack (alignment: .center) {
+                           // Spacer()
+                            
+                            Text(d)
+                          //  Spacer()
+                        }
+                        .font(.footnote)
                     }
-                    .font(.footnote)
+                    .padding(.horizontal, 10)
                     
                }
                 if entry.birthdays.count > 4 {
