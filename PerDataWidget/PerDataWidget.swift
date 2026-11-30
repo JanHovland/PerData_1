@@ -1,10 +1,9 @@
-import WidgetKit
 import SwiftUI
+import WidgetKit
 
 var persons: [Person] = []
 
 struct Provider: AppIntentTimelineProvider {
-
     func placeholder(in context: Context) -> SimpleEntry {
         return SimpleEntry(
             date: Date(),
@@ -14,7 +13,6 @@ struct Provider: AppIntentTimelineProvider {
     }
 
     func snapshot(for configuration: ConfigurationAppIntent, in context: Context) async -> SimpleEntry {
-        
         let fetched = try? await CloudKitPerson().getAllPersons(NSPredicate(value: true))
         let birthdays = Self.birthdaysSorted(from: fetched ?? [])
 
@@ -22,9 +20,8 @@ struct Provider: AppIntentTimelineProvider {
                            configuration: configuration,
                            birthdays: birthdays)
     }
-    
-    func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<SimpleEntry> {
 
+    func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<SimpleEntry> {
         var entries: [SimpleEntry] = []
 
         let fetched = try? await CloudKitPerson().getAllPersons(NSPredicate(value: true))
@@ -45,7 +42,7 @@ struct Provider: AppIntentTimelineProvider {
 
     private static func birthdaysSorted(from people: [Person]) -> [(name: String, date: Date)] {
         let cal = Calendar.current
-        let targetMonth = cal.component(.month, from: Date().adding(days: -30))
+        let targetMonth = cal.component(.month, from: Date().adding(days: 1))
         return people
             .filter { cal.component(.month, from: $0.dateOfBirth) == targetMonth }
             .sorted { lhs, rhs in
@@ -64,16 +61,18 @@ struct SimpleEntry: TimelineEntry {
     let birthdays: [(name: String, date: Date)]
 }
 
-struct PerDataWidgetEntryView : View {
-    
+struct PerDataWidgetEntryView: View {
     var entry: Provider.Entry
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack (spacing: 0) {
-                Text("Birthdays")
+            let month = FormatDateToString(date: entry.date.adding(days: 1), format: "MMMM", timeZoneIdentifier: "Europe/Oslo")
+
+            HStack(spacing: 0) {
+                let b = String(localized: "Birthdays in ")
+                Text("\(b)\(month)")
                     .font(.headline)
-             }
+            }
             if entry.birthdays.isEmpty {
                 Text("No birthdays")
                     .font(.footnote)
@@ -81,82 +80,63 @@ struct PerDataWidgetEntryView : View {
             } else {
                 // Show up to 4 names to fit in small widgets
                 ForEach(entry.birthdays.prefix(4), id: \.name) { item in
-                    
                     let a = FormatDateToString(date: item.date,
                                                format: "dd",
                                                timeZoneIdentifier: "Europe/Oslo")
                     let d = FormatDateToString(date: item.date,
-                                               format: a.contains("0") ? "EEEE  d. MMM" : "EEEE d. MMM",
+                                               format: a.contains("0") ? "EEEE  d." : "EEEE d.",
                                                timeZoneIdentifier: "Europe/Oslo")
-                    
-//                        Grid {
-//                            
-//                            GridRow {
-//                                Text("• \(item.name)")
-//                            }
-//                            .gridColumnAlignment(.leading)
-//                            
-//                            GridRow {
-//                                Text(d)
-//                                
-//                            }
-//                            .gridColumnAlignment(.trailing)
-//                            
-//                        }
-//                        .font(.footnote)
 
-                    HStack {
-                        
+                    let calculatedAge = age(birthday: item.date)
+
+                    HStack(spacing: 20) {
                         HStack {
-                            Text("• \(item.name)")
+                            Text("\(item.name)")
                                 .font(.footnote)
-                            
                             Spacer()
-                            
                         }
-                        HStack (alignment: .center) {
-                           // Spacer()
-                            
+                        HStack(alignment: .center) {
+                            Text("\(calculatedAge)")
+                                .font(.footnote).monospaced()
+                        }
+                        .frame(width: 35)
+                        HStack(alignment: .center) {
                             Text(d)
-                          //  Spacer()
+                                .font(.footnote)
                         }
-                        .font(.footnote)
                     }
-                    .padding(.horizontal, 10)
-                    
-               }
-                if entry.birthdays.count > 4 {
-                    Text("+\(entry.birthdays.count - 4) more")
+                }
+                if entry.birthdays.count > 2 {
+                    Text("+\(entry.birthdays.count - 2) \(String(localized: "more"))")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
             }
             Spacer(minLength: 0)
         }
-        ///
-        /// Setter min egen bakgrunn
-        ///
+        //
+        // Setter min egen bakgrunn
+        //
         .containerBackground(for: .widget) {
-            Color.blue
+            Color.blue.opacity(0.50)
         }
         .padding()
     }
-        
 }
 
 struct PerDataWidget: Widget {
- 
     let kind: String = "PerDataWidget"
 
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: kind,
                                intent: ConfigurationAppIntent.self,
-                               provider: Provider()) { entry in PerDataWidgetEntryView(entry: entry)
-            ///
-            /// Fjerner system bakgrunn
-            ///
-            /// .containerBackground(.fill.tertiary, for: .widget)
-            ///
+                               provider: Provider())
+        { entry in PerDataWidgetEntryView(entry: entry)
+            //
+            // Fjerner system bakgrunn
+            //
+            // .containerBackground(.fill.tertiary, for: .widget)
+            //
         }
         .configurationDisplayName("Birthdays in November")
         .description("Shows people who have birthdays in November.")
@@ -175,4 +155,10 @@ func getMonthName(month: Int) -> String {
     let date = calendar.date(from: components) ?? Date()
 
     return formatter.string(from: date)
+}
+
+func age(birthday: Date) -> Int {
+    let yearNow = Calendar.current.component(.year, from: Date())
+    let yearBirth = Calendar.current.component(.year, from: birthday)
+    return yearNow - yearBirth
 }
