@@ -22,22 +22,23 @@ struct Provider: AppIntentTimelineProvider {
     }
 
     func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<SimpleEntry> {
-        var entries: [SimpleEntry] = []
-
+        // Fetch data once per refresh
         let fetched = try? await CloudKitPerson().getAllPersons(NSPredicate(value: true))
         let birthdays = Self.birthdaysSorted(from: fetched ?? [])
 
-        // Generate a timeline consisting of five entries an hour apart, starting from the current date.
-        let currentDate = Date()
-        for hourOffset in 0 ..< 5 {
-            let entryDate = Calendar.current.date(byAdding: .hour, value: hourOffset, to: currentDate)!
-            let entry = SimpleEntry(date: entryDate,
-                                    configuration: configuration,
-                                    birthdays: birthdays)     
-            entries.append(entry)
-        }
+        // Align the entry date to the start of the current hour
+        let now = Date()
+        let startOfHour = Calendar.current.dateInterval(of: .hour, for: now)?.start ?? now
 
-        return Timeline(entries: entries, policy: .atEnd)
+        // Create a single entry for the current hour
+        let entry = SimpleEntry(date: startOfHour,
+                                configuration: configuration,
+                                birthdays: birthdays)
+
+        // Schedule the next refresh for exactly one hour after the start of this hour
+        let nextRefresh = Calendar.current.date(byAdding: .hour, value: 1, to: startOfHour) ?? now.addingTimeInterval(3600)
+
+        return Timeline(entries: [entry], policy: .after(nextRefresh))
     }
 
     private static func birthdaysSorted(from people: [Person]) -> [(name: String, date: Date)] {
