@@ -33,7 +33,7 @@ struct Provider: AppIntentTimelineProvider {
             let entryDate = Calendar.current.date(byAdding: .hour, value: hourOffset, to: currentDate)!
             let entry = SimpleEntry(date: entryDate,
                                     configuration: configuration,
-                                    birthdays: birthdays)
+                                    birthdays: birthdays)     
             entries.append(entry)
         }
 
@@ -42,7 +42,7 @@ struct Provider: AppIntentTimelineProvider {
 
     private static func birthdaysSorted(from people: [Person]) -> [(name: String, date: Date)] {
         let cal = Calendar.current
-        let targetMonth = cal.component(.month, from: Date().adding(days: -270))
+        let targetMonth = cal.component(.month, from: Date())              //.adding(days: -270))
         return people
             .filter { cal.component(.month, from: $0.dateOfBirth) == targetMonth }
             .sorted { lhs, rhs in
