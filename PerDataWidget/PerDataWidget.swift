@@ -42,7 +42,7 @@ struct Provider: AppIntentTimelineProvider {
 
     private static func birthdaysSorted(from people: [Person]) -> [(name: String, date: Date)] {
         let cal = Calendar.current
-        let targetMonth = cal.component(.month, from: Date())
+        let targetMonth = cal.component(.month, from: Date().adding(days: -270))
         return people
             .filter { cal.component(.month, from: $0.dateOfBirth) == targetMonth }
             .sorted { lhs, rhs in
@@ -135,7 +135,6 @@ struct PerDataWidgetEntryView: View {
                         Text("\(calculatedAge) \(y)")
                             .frame(maxWidth: .infinity, alignment: .center)
                         Text(UIDevice.isIpad ? e : d)
-                            .font(.footnote).monospaced()
                             .frame(maxWidth: .infinity, alignment: .trailing)
                     }
                 }
@@ -143,13 +142,13 @@ struct PerDataWidgetEntryView: View {
             }
             if family == .systemMedium {
                 if entry.birthdays.count > 3 {
-                    Text("+M\(entry.birthdays.count - 3) \(String(localized: "more"))")
+                    Text("+\(entry.birthdays.count - 3) \(String(localized: "more"))")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
             } else if family == .systemLarge {
-                if entry.birthdays.count > 3 {
-                    Text("+L\(entry.birthdays.count - 3) \(String(localized: "more"))")
+                if entry.birthdays.count > 12 {
+                    Text("+\(entry.birthdays.count - 12) \(String(localized: "more"))")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
