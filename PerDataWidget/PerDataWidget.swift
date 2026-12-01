@@ -81,9 +81,7 @@ struct PerDataWidgetEntryView: View {
             default:
                 smallView
             }
-
         }
-        .font(.footnote)
         .containerBackground(for: .widget) {
             Color.blue.opacity(0.50)
         }
@@ -95,7 +93,6 @@ struct PerDataWidgetEntryView: View {
 
     @ViewBuilder
     private var mediumView: some View {
-        
         let month = FormatDateToString(date: entry.date, format: "MMMM", timeZoneIdentifier: "Europe/Oslo")
 
         HStack(spacing: 0) {
@@ -113,28 +110,36 @@ struct PerDataWidgetEntryView: View {
                 let a = FormatDateToString(date: item.date,
                                            format: "dd",
                                            timeZoneIdentifier: "Europe/Oslo")
+                // iPhone
                 let d = FormatDateToString(date: item.date,
                                            format: a.contains("0") ? "E  d." : "E d.",
                                            timeZoneIdentifier: "Europe/Oslo")
 
+                // iPad
+                let e = FormatDateToString(date: item.date,
+                                           format: a.contains("0") ? "EEEE  d." : "EEEE d.",
+                                           timeZoneIdentifier: "Europe/Oslo")
+
                 let calculatedAge = age(birthday: item.date)
 
-                HStack(spacing: 20) {
-                    HStack {
+                //
+                // Legg merke til oppsettet på .frame,
+                // aligns elementene i en linje med linjen under.
+                //
+
+                Grid {
+                    GridRow {
                         Text("\(item.name)")
-                            .font(.footnote)
-                        Spacer()
-                    }
-                    HStack(alignment: .center) {
-                        Text("\(calculatedAge)")
-                            .font(.footnote)
-                    }
-                    .frame(width: 35)
-                    HStack(alignment: .center) {
-                        Text(d)
-                            .font(.footnote)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        let y = String(localized: (calculatedAge <= 1) ? String.LocalizationValue("year") : String.LocalizationValue("years"))
+                        Text("\(calculatedAge) \(y)")
+                            .frame(maxWidth: .infinity, alignment: .center)
+                        Text(UIDevice.isIpad ? e : d)
+                            .font(.footnote).monospaced()
+                            .frame(maxWidth: .infinity, alignment: .trailing)
                     }
                 }
+                .font(.footnote)
             }
             if family == .systemMedium {
                 if entry.birthdays.count > 3 {
