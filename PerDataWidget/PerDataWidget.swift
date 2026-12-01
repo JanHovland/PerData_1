@@ -67,42 +67,30 @@ struct PerDataWidgetEntryView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            // Her velges det hvordan den enkelte .family skal vises
-            switch family {
-            case .systemSmall:
-                smallView
-
-            case .systemMedium:
-                mediumView
-
-            case .systemLarge:
-                mediumView
-
-            default:
-                smallView
-            }
+            mediumView
         }
         .containerBackground(for: .widget) {
             Color.blue.opacity(0.50)
         }
     }
 
-    private var smallView: some View {
-        Text("small")
-    }
-
     @ViewBuilder
     private var mediumView: some View {
         let month = FormatDateToString(date: entry.date, format: "MMMM", timeZoneIdentifier: "Europe/Oslo")
-
+        let month1 = FormatDateToString(date: entry.date, format: "MMM", timeZoneIdentifier: "Europe/Oslo")
         HStack(spacing: 0) {
-            let b = String(localized: "Birthdays in ")
-            Text("\(b)\(month)")
-                .font(.headline)
+            let b = String(localized: (family == .systemSmall ? String.LocalizationValue("Birthdays") : String.LocalizationValue("Birthdays in ")))
+            if family == .systemSmall {
+                Text("\(b) \(month1)")
+                    .font(.system(size: 13)).fontWeight(.bold)
+            } else {
+                Text("\(b)\(month)")
+                    .font(.headline)
+            }
         }
         if entry.birthdays.isEmpty {
             Text("No birthdays")
-                .font(.footnote)
+                .font(family == .systemSmall ? .footnote : .headline)
                 .foregroundStyle(.secondary)
         } else {
             // Show up to 4 names to fit in small widgets
@@ -110,16 +98,21 @@ struct PerDataWidgetEntryView: View {
                 let a = FormatDateToString(date: item.date,
                                            format: "dd",
                                            timeZoneIdentifier: "Europe/Oslo")
-                // iPhone
+                // iPhone medium, large
                 let d = FormatDateToString(date: item.date,
                                            format: a.contains("0") ? "E  d." : "E d.",
                                            timeZoneIdentifier: "Europe/Oslo")
 
-                // iPad
+                // iPad medium, large
                 let e = FormatDateToString(date: item.date,
                                            format: a.contains("0") ? "EEEE  d." : "EEEE d.",
                                            timeZoneIdentifier: "Europe/Oslo")
 
+                // iPhone og iPad small
+                let f = FormatDateToString(date: item.date,
+                                           format: a.contains("0") ? "  d." : " d.",
+                                           timeZoneIdentifier: "Europe/Oslo")
+               
                 let calculatedAge = age(birthday: item.date)
 
                 //
@@ -127,20 +120,32 @@ struct PerDataWidgetEntryView: View {
                 // aligns elementene i en linje med linjen under.
                 //
 
-                Grid {
-                    GridRow {
-                        Text("\(item.name)")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        let y = String(localized: (calculatedAge <= 1) ? String.LocalizationValue("year") : String.LocalizationValue("years"))
-                        Text("\(calculatedAge) \(y)")
-                            .frame(maxWidth: .infinity, alignment: .center)
-                        Text(UIDevice.isIpad ? e : d)
-                            .frame(maxWidth: .infinity, alignment: .trailing)
+                if family == .systemMedium || family == .systemLarge {
+                    Grid {
+                        GridRow {
+                            Text("\(item.name)")
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            let y = String(localized: (calculatedAge <= 1) ? String.LocalizationValue("year") : String.LocalizationValue("years"))
+                            Text("\(calculatedAge) \(y)")
+                                .frame(maxWidth: .infinity, alignment: .center)
+                            Text(UIDevice.isIpad ? e : d)
+                                .frame(maxWidth: .infinity, alignment: .trailing)
+                        }
                     }
+                    .font(.footnote)
+                } else if family == .systemSmall {
+                    Grid {
+                        GridRow {
+                            Text("\(item.name)")
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            Text(UIDevice.isIpad ? f : f)
+                                .frame(maxWidth: .infinity, alignment: .trailing)
+                        }
+                    }
+                    .font(.system(size: 12))
                 }
-                .font(.footnote)
             }
-            if family == .systemMedium {
+            if family == .systemMedium || family == .systemSmall {
                 if entry.birthdays.count > 3 {
                     Text("+\(entry.birthdays.count - 3) \(String(localized: "more"))")
                         .font(.footnote)
@@ -157,9 +162,6 @@ struct PerDataWidgetEntryView: View {
         Spacer(minLength: 0)
     }
 
-    private var largeView: some View {
-        Text("large")
-    }
 }
 
 struct PerDataWidget: Widget {
