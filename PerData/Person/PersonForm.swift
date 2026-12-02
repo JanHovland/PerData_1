@@ -103,7 +103,7 @@ struct PersonForm: View {
                     Text("ZipCode")
                         .bold()
                     HStack(spacing: 10) {
-                        TextField("cityNumber", text: $person.cityNumber)
+                        TextField("CityNumber", text: $person.cityNumber)
                             .frame(width: 60)
                             .autocapitalization(.words)
                         TextField("City", text: $person.city)
@@ -117,10 +117,10 @@ struct PersonForm: View {
                     Text("Municipality")
                         .bold()
                     HStack(spacing: 10) {
-                        TextField("municipalityNumber", text: $person.municipalityNumber)
+                        TextField("MunicipalityNumber", text: $person.municipalityNumber)
                             .frame(width: 60)
                             .autocapitalization(.words)
-                        TextField("municipality", text: $person.municipality)
+                        TextField("Municipality", text: $person.municipality)
                             .autocapitalization(.words)
                             .frame(width: .infinity)
                     }

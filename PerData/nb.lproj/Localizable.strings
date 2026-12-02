@@ -68,10 +68,10 @@
 "Can't send emails from this device" = "Kan ikke sende e-Post fra denne enheten.";
 
 /* No comment provided by engineer. */
-"City" = "By";
+"City" = "Sted";
 
 /* No comment provided by engineer. */
-"Citynumber" = "Postnummer";
+"CityNrumber" = "Nr";
 
 /* No comment provided by engineer. */
 "Create a new account?" = "Opprette ny bruker?";
@@ -534,5 +534,12 @@
 
 /* No comment provided by engineer. */
 "years"  = "år";
+
+/* No comment provided by engineer. */
+"MunicipalityNumber"  = "KoNr";
+
+/* No comment provided by engineer. */
+"CityNumber"  = "PoNr";
+
 
 
