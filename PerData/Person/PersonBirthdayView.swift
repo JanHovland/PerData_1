@@ -168,7 +168,7 @@ struct showPersonBirthday: View {
         
         /// Endrer bakgrunnsfarge dersom personen er født i inneværende måned
         if monthPerson == month {
-            return Color(.systemGreen)
+            return Color(.lightGray).opacity(0.250)
         }
         return Color(.clear)
     }
@@ -195,6 +195,7 @@ struct showPersonBirthday: View {
                 Text("\(person.dateOfBirth, formatter: showPersonBirthday.taskDateFormat)")
                     .font(.custom("Andale Mono", size: 16))
                     .font(.system(size: 16, weight: .bold)).monospaced()
+                    .foregroundStyle(.white)
                     .padding(.trailing, UIDevice.isIpad ? 20 :0)
                Spacer()
             }
@@ -210,8 +211,9 @@ struct showPersonBirthday: View {
             HStack {
                 Spacer()
                 Text(person.firstName)
-                    .foregroundStyle(.purple)
+                    .foregroundStyle(.white)
                     .frame(width: UIDevice.isIpad ? 100 : 75)
+                    .foregroundStyle(.white)
                 Spacer()
             }
             .padding(.leading, UIDevice.isIpad ? 20 : 20)
@@ -241,6 +243,10 @@ struct showPersonBirthday: View {
         } message: {
             Text(message)
         }
+        .background(
+            RoundedRectangle(cornerRadius: 10)
+                .fill(colour)
+        )
         .gradientGlass()
         .padding(.vertical, 5)
         .padding(.horizontal, 20)

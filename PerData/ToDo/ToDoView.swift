@@ -164,8 +164,8 @@ struct toDoView: View {
             🔴 Utføre
      55. 🔴 Legge inn personer som mangler
             🔴 Utføre
-     56. 🔴 Widget som viser alle fødselsdagene i inneværende måned:
-            🔴 Hele måneden / eller kun de 5 første? 
+     56. 🟢 Widget som viser alle fødselsdagene i inneværende måned:
+            🟢 Med alle familiens
      58. 🔴 .
             🔴 .
      59. 🔴 .

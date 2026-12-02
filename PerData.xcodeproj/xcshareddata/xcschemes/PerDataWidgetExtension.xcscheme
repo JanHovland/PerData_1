@@ -31,6 +31,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "DBE25B58270C556200AE255B"
                BuildableName = "PerData.app"
+               BlueprintName = "PerData"
                ReferencedContainer = "container:PerData.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -71,6 +72,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "DBE25B58270C556200AE255B"
             BuildableName = "PerData.app"
+            BlueprintName = "PerData"
             ReferencedContainer = "container:PerData.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
@@ -106,6 +108,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "DBE25B58270C556200AE255B"
             BuildableName = "PerData.app"
+            BlueprintName = "PerData"
             ReferencedContainer = "container:PerData.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
