@@ -171,7 +171,7 @@ struct UserRecordDetailView: View {
                         Label("Delete a user", systemImage: "trash")
                     }
                 } label: {
-                    Image(systemName: "ellipsis.circle")
+                    Image(systemName: "line.3.horizontal")
                         .foregroundColor(.accentColor)
                         .font(.body.weight(.regular))
                 }

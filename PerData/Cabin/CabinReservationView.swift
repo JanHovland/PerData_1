@@ -41,8 +41,9 @@ struct CabinReservationView: View {
                 presentationMode.wrappedValue.dismiss()
             }, label: {
                 ReturnFromMenuView(text: "PersonOverView")
+                    .foregroundStyle(colorScheme == .dark ? .white : .black)
             })
-            Spacer()
+             Spacer()
             Text(cabinReservation)
             Spacer()
             Button(action: {
@@ -57,9 +58,10 @@ struct CabinReservationView: View {
                     .font(Font.headline.weight(.light))
             })
         }
+        .foregroundStyle(colorScheme == .dark ? .white : .black)
         .padding()
         VStack {
-            Form {
+            //Form {
                 Text(cabin.firstName)
                     .font(Font.title.weight(.light))
                 Text(cabin.lastName)
@@ -81,9 +83,9 @@ struct CabinReservationView: View {
                 .padding(.top, 20)
                 
                 Spacer()
-            }
-            .foregroundStyle(colorScheme == .dark ? .white : .black)
+            //}
         }
+        .foregroundStyle(colorScheme == .dark ? .white : .black)
         .task {
             cabin.firstName = person.firstName
             cabin.lastName = person.lastName

@@ -139,7 +139,7 @@ struct PersonUpdateView: View {
                         Label("Delete a person", systemImage: "trash")
                     }
                 } label: {
-                    Image(systemName: "ellipsis.circle")
+                    Image(systemName: "ç")
                         .foregroundColor(.accentColor)
                         .font(.body.weight(.regular))
                 }
