@@ -99,9 +99,12 @@ struct UserRecordDetailView: View {
                 }
             }
             ///
+            /// Skjuler <
+            ///
+            .navigationBarBackButtonHidden(true)
+            ///
             /// Gir svart bakgrunn på TextField og SecureField
             ///
-
             .textFieldStyle(.roundedBorder)
             .padding(.horizontal, 20)
             Spacer()
@@ -172,6 +175,16 @@ struct UserRecordDetailView: View {
                         .foregroundColor(.accentColor)
                         .font(.body.weight(.regular))
                 }
+            }
+            ToolbarItem(placement: .navigationBarLeading) {
+                ControlGroup {
+                    Button {
+                        presentationMode.wrappedValue.dismiss()
+                    } label: {
+                        ReturnFromMenuView(text: "User OverView")
+                    }
+                }
+                .controlGroupStyle(.navigation)
             }
         }
         .alert(title, isPresented: $isAlertActive) {

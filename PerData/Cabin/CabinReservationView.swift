@@ -11,6 +11,7 @@ struct CabinReservationView: View {
     var person: Person
     
     @Environment(\.presentationMode) var presentationMode
+    @Environment(\.colorScheme) var colorScheme
     
     @State private var title: LocalizedStringKey = ""
     @State private var message: LocalizedStringKey = ""
@@ -81,6 +82,7 @@ struct CabinReservationView: View {
                 
                 Spacer()
             }
+            .foregroundStyle(colorScheme == .dark ? .white : .black)
         }
         .task {
             cabin.firstName = person.firstName

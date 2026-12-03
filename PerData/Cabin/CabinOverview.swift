@@ -13,6 +13,7 @@ var selectedRecordId: CKRecord.ID?
 struct CabinOverView: View {
    
     @Environment(\.presentationMode) var presentationMode
+    @Environment(\.colorScheme) var colorScheme
     
     @State private var cabins = [Cabin]()
     @State private var indexSetDelete = IndexSet()
@@ -33,7 +34,6 @@ struct CabinOverView: View {
                         HStack {
                             HStack {
                                 Text(cabin.firstName)
-                                    .foregroundStyle(.purple)
                                 Spacer()
                             }
                             HStack {
@@ -49,6 +49,7 @@ struct CabinOverView: View {
                                 Spacer()
                             }
                         }
+                        .foregroundStyle(colorScheme == .dark ? .white : .black)
                         .gradientGlass()
                     }
                     /// onDelete finnes bare i iOS

@@ -14,7 +14,8 @@ import CloudKit
 
 struct PersonDetailView: View {
     @Environment(\.presentationMode) var presentationMode
-    
+    @Environment(\.colorScheme) var colorScheme
+
     var person: Person
     var body: some View {
         VStack (alignment: .leading) {
@@ -42,8 +43,6 @@ struct PersonDetailView: View {
                     Text(person.firstName)
                     Text(person.lastName)
                 }
-                .dynamicTypeSize(.xSmall ... .small)
-                .foregroundColor(.purple)
                 Spacer()
             }
             Text(person.dateOfBirth.formatDate())
@@ -52,6 +51,7 @@ struct PersonDetailView: View {
             Text(person.cityNumber + " " + person.city)
                 .padding(.bottom, 5)
         }
+        .foregroundStyle(colorScheme == .dark ? .white : .black)
     }
 }
 

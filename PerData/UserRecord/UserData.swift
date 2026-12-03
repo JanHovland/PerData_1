@@ -9,11 +9,8 @@ import CloudKit
 import SwiftUI
 
 struct UserData: View {
-    /// Skjuler scroll indicators.
-    init() {
-        UITableView.appearance().showsVerticalScrollIndicator = false
-    }
     
+    @Environment(\.colorScheme) var colorScheme
     @Environment(\.presentationMode) var presentationMode
     
     @State private var indicatorShowing = false
@@ -136,6 +133,8 @@ struct UserData: View {
     struct ShowUsers: View {
         var userRecord: UserRecord
         
+        @Environment(\.colorScheme) var colorScheme
+        
         var body: some View {
             HStack  {
                 if userRecord.image != nil {
@@ -152,12 +151,12 @@ struct UserData: View {
                 }
                 VStack (alignment: .leading){
                     Text(userRecord.firstName + " " + userRecord.lastName)
-                        .foregroundStyle(.purple)
                     Text(userRecord.email)
                 }
                 .font(Font.body.weight(.regular))
                 Spacer()
             }
+            .foregroundStyle(colorScheme == .dark ? .white : .black)
             .padding(.bottom, 5)
             .padding(.leading, 10)
 

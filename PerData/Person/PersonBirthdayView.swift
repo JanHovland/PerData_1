@@ -9,11 +9,6 @@ import SwiftUI
 
 struct personBirthdayView: View {
     
-    /// Skjuler scroll indicators.
-    init() {
-        UITableView.appearance().showsVerticalScrollIndicator = false
-    }
-    
     @Environment(\.presentationMode) var presentationMode
     
     @State private var message: LocalizedStringKey = ""
@@ -105,6 +100,8 @@ struct showPersonBirthday: View {
     
     var person: Person
     
+    @Environment(\.colorScheme) var colorScheme
+
     @State private var message: String = ""
     @State private var title: LocalizedStringKey = ""
     @State private var isAlertActive = false
@@ -168,7 +165,7 @@ struct showPersonBirthday: View {
         
         /// Endrer bakgrunnsfarge dersom personen er født i inneværende måned
         if monthPerson == month {
-            return Color(.lightGray).opacity(0.250)
+            return Color(.orange)
         }
         return Color(.clear)
     }
@@ -195,7 +192,6 @@ struct showPersonBirthday: View {
                 Text("\(person.dateOfBirth, formatter: showPersonBirthday.taskDateFormat)")
                     .font(.custom("Andale Mono", size: 16))
                     .font(.system(size: 16, weight: .bold)).monospaced()
-                    .foregroundStyle(.white)
                     .padding(.trailing, UIDevice.isIpad ? 20 :0)
                Spacer()
             }
@@ -204,16 +200,13 @@ struct showPersonBirthday: View {
                 Spacer()
                 Text(age)
                     .font(.system(size: 16, weight: .heavy))
-                    .foregroundStyle(.green)
                     .frame(width: UIDevice.isIpad ? 30: 30)
             }
             
             HStack {
                 Spacer()
                 Text(person.firstName)
-                    .foregroundStyle(.white)
                     .frame(width: UIDevice.isIpad ? 100 : 75)
-                    .foregroundStyle(.white)
                 Spacer()
             }
             .padding(.leading, UIDevice.isIpad ? 20 : 20)
@@ -238,6 +231,8 @@ struct showPersonBirthday: View {
                     )
             }
         }
+        .foregroundStyle(colorScheme == .dark ? .white : .black)
+
         .alert(title, isPresented: $isAlertActive) {
             Button("OK", action: {})
         } message: {

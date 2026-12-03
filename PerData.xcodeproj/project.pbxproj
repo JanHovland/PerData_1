@@ -23,7 +23,6 @@
 		DB34D0C730B6EDFC005B6386 /* Postnummer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB34D0C630B6EDFC005B6386 /* Postnummer.swift */; };
 		DB3AA39D27392D65008B2FDF /* UpdatePersonsFromJsonBackupFileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB3AA39C27392D65008B2FDF /* UpdatePersonsFromJsonBackupFileView.swift */; };
 		DB3AA39F27392ED1008B2FDF /* UpdatePersonsFromJsonBackupFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB3AA39E27392ED1008B2FDF /* UpdatePersonsFromJsonBackupFile.swift */; };
-		DB4BBA2427457D8E00771D7A /* UserRecordOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB4BBA2327457D8E00771D7A /* UserRecordOverView.swift */; };
 		DB4BBA282748259500771D7A /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB4BBA272748259500771D7A /* SignInView.swift */; };
 		DB4BBA2A274979AE00771D7A /* SignUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB4BBA29274979AE00771D7A /* SignUpView.swift */; };
 		DB4BBA2C274BB4A200771D7A /* UserRecordDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB4BBA2B274BB4A200771D7A /* UserRecordDetailView.swift */; };
@@ -122,7 +121,6 @@
 		DB34D0C630B6EDFC005B6386 /* Postnummer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Postnummer.swift; sourceTree = "<group>"; };
 		DB3AA39C27392D65008B2FDF /* UpdatePersonsFromJsonBackupFileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePersonsFromJsonBackupFileView.swift; sourceTree = "<group>"; };
 		DB3AA39E27392ED1008B2FDF /* UpdatePersonsFromJsonBackupFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePersonsFromJsonBackupFile.swift; sourceTree = "<group>"; };
-		DB4BBA2327457D8E00771D7A /* UserRecordOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRecordOverView.swift; sourceTree = "<group>"; };
 		DB4BBA272748259500771D7A /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
 		DB4BBA29274979AE00771D7A /* SignUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpView.swift; sourceTree = "<group>"; };
 		DB4BBA2B274BB4A200771D7A /* UserRecordDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRecordDetailView.swift; sourceTree = "<group>"; };
@@ -251,7 +249,6 @@
 			children = (
 				DBECA57130AA126E00CEC799 /* UserData.swift */,
 				DB4BBA2B274BB4A200771D7A /* UserRecordDetailView.swift */,
-				DB4BBA2327457D8E00771D7A /* UserRecordOverView.swift */,
 			);
 			path = UserRecord;
 			sourceTree = "<group>";
@@ -607,7 +604,6 @@
 				DBDF4D662743D00B0019D879 /* CloudKitUserRecord.swift in Sources */,
 				DB0AD8A12751870500A3F8C3 /* BackupUserRecordsToJsonBackupFile.swift in Sources */,
 				DB027E0C30B5DDF5008A5529 /* ZipCodeZoom.swift in Sources */,
-				DB4BBA2427457D8E00771D7A /* UserRecordOverView.swift in Sources */,
 				DBCE88902754126C006E6E35 /* UpdateCabinsFromJsonBackupFileView.swift in Sources */,
 				DB90614C273A826300BF9779 /* CloudKitErrorString.swift in Sources */,
 				DB975F222753E0F700A6BC4B /* BackupCabinsToJsonBackupFile.swift in Sources */,
