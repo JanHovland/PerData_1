@@ -74,7 +74,7 @@
 "CityNrumber" = "Nr";
 
 /* No comment provided by engineer. */
-"Create a new account?" = "Opprette ny bruker?";
+"Create a new account?" = "Opprette ny bruker";
 
 /* No comment provided by engineer. */
 "Date of birth" = "Født";
@@ -549,4 +549,5 @@
 
 /* No comment provided by engineer. */
 "Send email"  = "Send e-Post";
+
 
