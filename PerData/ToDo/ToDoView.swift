@@ -179,7 +179,7 @@ struct toDoView: View {
     """
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView (.vertical, showsIndicators: false) {
                 
                 VStack (alignment: .leading) {

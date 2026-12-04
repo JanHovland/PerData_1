@@ -272,7 +272,7 @@
 "Select\nimage" = "Velg\nbilde";
 
 /* No comment provided by engineer. */
-"Show mail view" = "Vis e-Post oversikt";
+"Show mail view" = "Send e-Post";
 
 /* No comment provided by engineer. */
 "Sign in CloudKit" = "Logg på CloudKit";
@@ -541,5 +541,11 @@
 /* No comment provided by engineer. */
 "CityNumber"  = "PoNr";
 
+/* No comment provided by engineer. */
+"Birthday greetings"  = "Gratulerer med dagen";
 
+/* No comment provided by engineer. */
+"Congratulation so much on your birthday "  = "Gratulerer så mye med bursdagen din ";
 
+/* No comment provided by engineer. */
+"Send email"  = "Send e-Post";

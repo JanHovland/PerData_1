@@ -29,7 +29,6 @@ struct PersonForm: View {
                     ZStack {
                         Text("Select\nimage")
                             .font(Font.footnote.weight(.medium))
-                            .foregroundColor(.green)
                         Image(uiImage: image)
                             .resizable()
                             .frame(width: 80, height: 80, alignment: .center)

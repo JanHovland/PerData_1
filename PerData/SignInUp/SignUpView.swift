@@ -11,6 +11,7 @@ import CloudKit
 struct SignUpView : View {
     
     @Environment(\.presentationMode) var presentationMode
+    @Environment(\.colorScheme) var colorScheme
     
     @State private var name: String = ""
     @State private var email: String = ""
@@ -31,7 +32,7 @@ struct SignUpView : View {
     @State private var recordID: CKRecord.ID?
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack {
                 ZStack {
                     if  userRecord.image != nil {
@@ -47,7 +48,6 @@ struct SignUpView : View {
                         ZStack {
                             Text("Select\nimage")
                                 .font(Font.footnote.weight(.medium))
-                                .foregroundColor(.green)
                             Image(uiImage: image)
                                 .resizable()
                                 .frame(width: 80, height: 80, alignment: .center)
@@ -68,7 +68,7 @@ struct SignUpView : View {
                     
                     HStack {
                         Image(systemName: "person.circle")
-                            .foregroundColor(.gray).font(.headline)
+                            .font(.headline)
                         TextField("username", text: $userRecord.firstName)
                     }
                     .padding(7)
@@ -76,7 +76,7 @@ struct SignUpView : View {
                     
                     HStack {
                         Image(systemName: "person.circle")
-                            .foregroundColor(.gray).font(.headline)
+                            .font(.headline)
                         TextField("username", text: $userRecord.lastName)
                     }
                     .padding(7)
@@ -84,7 +84,7 @@ struct SignUpView : View {
                     
                     HStack {
                         Image(systemName: "envelope")
-                            .foregroundColor(.gray).font(.headline)
+                            .font(.headline)
                         TextField("email", text: $userRecord.email)
                     }
                     .padding(7)
@@ -92,7 +92,7 @@ struct SignUpView : View {
                     
                     HStack {
                         Image(systemName: "lock.circle")
-                            .foregroundColor(.gray).font(.headline)
+                            .font(.headline)
                         SecureField("Enter passWord", text: $userRecord.passWord)
                     }
                     .padding(7)
@@ -157,6 +157,7 @@ struct SignUpView : View {
                                 
             )
         }
+        .foregroundStyle(colorScheme == .dark ? .white : .black)
         .alert(title, isPresented: $isAlertActive) {
             Button("OK", action: {})
         } message: {

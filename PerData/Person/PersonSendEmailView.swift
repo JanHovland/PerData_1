@@ -5,18 +5,15 @@
 //  Created by Jan Hovland on 15/11/2021.
 //
 
-import SwiftUI
-
-import SwiftUI
 import MessageUI
+import SwiftUI
 
 struct PersonSendEmailView: View {
- 
     var person: Person
     
     @Environment(\.presentationMode) var presentationMode
+    @Environment(\.colorScheme) var colorScheme
 
-    
     @State var isShowingMailView = false
     @State var toRecipients: [String] = []
     @State var subject: String = ""
@@ -25,45 +22,43 @@ struct PersonSendEmailView: View {
     @State var result: Result<MFMailComposeResult, Error>? = nil
     
     var body: some View {
-        VStack {
-            if MFMailComposeViewController.canSendMail() {
-                Button(action: {
-                    toRecipients = [person.personEmail ]
-                    subject = "Birthday greetings"
-                    name = person.firstName
-                    let message = "Congratulation so much on your birthday, "
-                    messageBody = message + name + ",🇳🇴 😀"
-                    isShowingMailView.toggle()
-                }, label: {
-                    Image(systemName: "envelope.fill")
-                        .imageScale(.large)
-                    Text("Show mail view")
-                })
-                .foregroundColor(Color.gray)
-                .padding()
-                .background(Color.blue)
-                .cornerRadius(10)
-            } else {
-                ErrorMail()
-            }
-        }
-        .overlay(
-            HStack {
-                Spacer()
-                VStack {
+        NavigationStack {
+            VStack {
+                if MFMailComposeViewController.canSendMail() {
                     Button(action: {
-                        presentationMode.wrappedValue.dismiss()
+                        toRecipients = [person.personEmail]
+                        subject = String(localized: "Birthday greetings")
+                        name = person.firstName
+                        let message = String(localized: "Congratulation so much on your birthday ")
+                        messageBody = message + name + ". 💥 🇳🇴 😀"
+                        isShowingMailView.toggle()
                     }, label: {
-                        Image(systemName: "chevron.down.circle.fill")
-                            .font(.largeTitle)
-                            .foregroundColor(.none)
+                        Image(systemName: "envelope.fill")
+                            .imageScale(.large)
+                        Text("Show mail view")
                     })
-                    .padding(.leading, 280)
-                    .padding(.top, -250)
-                    Spacer()
+                    .padding()
+                    .background(Color.blue)
+                    .cornerRadius(10)
+                } else {
+                    ErrorMail()
                 }
             }
-        )
+            .foregroundStyle(colorScheme == .dark ? .white : .black)
+            .navigationBarTitle("Send email", displayMode: .inline)
+            .toolbar(content: {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    ControlGroup {
+                        Button {
+                            presentationMode.wrappedValue.dismiss()
+                        } label: {
+                            ReturnFromMenuView(text: "PersonOverView")
+                        }
+                    }
+                    .controlGroupStyle(.navigation)
+                }
+            })
+        }
         .sheet(isPresented: $isShowingMailView) {
             MailView(isShowing: $isShowingMailView,
                      toRecipients: $toRecipients,
@@ -72,11 +67,9 @@ struct PersonSendEmailView: View {
                      result: $result)
         }
     }
-    
 }
 
 struct ErrorMail: View {
-    
     @Environment(\.presentationMode) var presentationMode
     
     var body: some View {
@@ -98,7 +91,5 @@ struct ErrorMail: View {
                 Spacer()
             }
         }
-        
     }
 }
-

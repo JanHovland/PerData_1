@@ -87,7 +87,6 @@ struct ReturnFromMenuView: View {
                 .frame(width: 11, height: 18, alignment: .center)
             Text(text)
         }
-        .foregroundColor(.none)
         .font(Font.headline.weight(.regular))
     }
 }

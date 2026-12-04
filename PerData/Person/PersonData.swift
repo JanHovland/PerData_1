@@ -273,7 +273,6 @@ struct PersonData: View {
                         }
                     } label: {
                         Image(systemName: "line.3.horizontal")
-                            .foregroundColor(.accentColor)
                             .font(Font.body.weight(.regular))
                     }
                     .sheet(isPresented: $menuToDo, content: {

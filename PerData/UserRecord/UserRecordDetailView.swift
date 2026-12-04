@@ -40,7 +40,6 @@ struct UserRecordDetailView: View {
                     ZStack {
                         Text("Select\nimage")
                             .font(Font.footnote.weight(.medium))
-                            .foregroundColor(.green)
                         Image(uiImage: image)
                             .resizable()
                             .frame(width: 80, height: 80, alignment: .center)
@@ -172,7 +171,6 @@ struct UserRecordDetailView: View {
                     }
                 } label: {
                     Image(systemName: "line.3.horizontal")
-                        .foregroundColor(.accentColor)
                         .font(.body.weight(.regular))
                 }
             }

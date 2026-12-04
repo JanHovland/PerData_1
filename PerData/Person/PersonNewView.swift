@@ -12,7 +12,7 @@ import SwiftUI
 // https://developer.apple.com/videos/play/wwdc2021/10023/
 // This one is about focus
 //
-// https://www.hackingwithswift.com/articles/216/complete-guide-to-navigationview-in-swiftui
+// https://www.hackingwithswift.com/articles/216/complete-guide-to-NavigationStack-in-swiftui
 //
 
 struct PersonNewView: View {
@@ -33,7 +33,7 @@ struct PersonNewView: View {
                    String(localized: "Woman")]
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack {
                 Group {
                     PersonForm(person: $person,

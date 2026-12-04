@@ -42,6 +42,8 @@ struct SignInView: View {
     
     @State private var hasInternet: Bool = false
     
+    @Environment(\.colorScheme) var colorScheme
+        
     var body: some View {
         
         VStack (alignment: .center) {
@@ -65,7 +67,7 @@ struct SignInView: View {
                 VStack {
                     HStack {
                         Image(systemName: "person.circle")
-                            .foregroundColor(.gray).font(.headline)
+                            .font(.headline)
                         TextField("username", text: $userRecord.firstName)
                     }
                     .padding(7)
@@ -74,7 +76,7 @@ struct SignInView: View {
                     
                     HStack {
                         Image(systemName: "person.circle")
-                            .foregroundColor(.gray).font(.headline)
+                            .font(.headline)
                         TextField("username", text: $userRecord.lastName)
                     }
                     .padding(7)
@@ -83,7 +85,7 @@ struct SignInView: View {
                     
                     HStack {
                         Image(systemName: "envelope")
-                            .foregroundColor(.gray).font(.headline)
+                            .font(.headline)
                         TextField("email", text: $userRecord.email)
                     }
                     .padding(7)
@@ -92,7 +94,7 @@ struct SignInView: View {
                     
                     HStack {
                         Image(systemName: "lock.circle")
-                            .foregroundColor(.gray).font(.headline)
+                            .font(.headline)
                         SecureField("Enter passWord", text: $userRecord.passWord)
                     }
                     .padding(7)
@@ -160,7 +162,6 @@ struct SignInView: View {
                     }
                 }, label: {
                     Text("Sign Up")
-                        .foregroundColor(.primary)
                         .bold()
                         .padding()
                         .frame(minWidth: 300, maxWidth: 300)
@@ -175,7 +176,6 @@ struct SignInView: View {
                     label: {
                         HStack {
                             Text("Create a new account?")
-                                .foregroundColor(.secondary)
                                 .bold()
                                 .padding()
                                 .frame(minWidth: 300, maxWidth: 300)
@@ -195,7 +195,7 @@ struct SignInView: View {
                 })
             }
         }
-        
+        .foregroundStyle(colorScheme == .dark ? .white : .black)
         .sheet(isPresented: $runSignUpView, content: {
             SignUpView()
         })
@@ -228,7 +228,6 @@ struct HeadingView: View {
         VStack {
             Text(heading)
                 .font(.headline)
-                .foregroundColor(.accentColor)
                 .padding()
         }
         .padding(.bottom, 30)

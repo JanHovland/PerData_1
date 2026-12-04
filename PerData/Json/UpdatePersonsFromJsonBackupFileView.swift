@@ -17,7 +17,7 @@ struct updatePersonsFromJsonBackupFileView: View {
     @State private var indicatorShowing = false
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 HStack {
                     Spacer()

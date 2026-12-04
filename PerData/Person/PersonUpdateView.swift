@@ -10,12 +10,12 @@ import SwiftUI
 
 //
 // https://www.simpleswiftguide.com/swiftui-textfield-complete-tutorial/
-// https://www.hackingwithswift.com/articles/216/complete-guide-to-navigationview-in-swiftui
+// https://www.hackingwithswift.com/articles/216/complete-guide-to-NavigationStack-in-swiftui
 //
 
 struct PersonUpdateView: View {
     // Denne kalles via NavigationLink i PerData som innholder automatisk retur.
-    // Derfor må det ikke legge inn NavigationView.
+    // Derfor må det ikke legge inn NavigationStack.
     
     @State var person: Person
     @State private var message: LocalizedStringKey = ""
@@ -139,8 +139,7 @@ struct PersonUpdateView: View {
                         Label("Delete a person", systemImage: "trash")
                     }
                 } label: {
-                    Image(systemName: "ç")
-                        .foregroundColor(.accentColor)
+                    Image(systemName: "line.3.horizontal")
                         .font(.body.weight(.regular))
                 }
             }

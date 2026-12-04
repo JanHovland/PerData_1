@@ -32,7 +32,7 @@ struct backupPersonsToJsonBackupFileView: View {
     let jsonFile = "PersonBackup.json"
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 HStack {
                     Spacer()

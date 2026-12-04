@@ -101,7 +101,7 @@ struct UserData: View {
                 } // ScrollViewReader
                 .padding(.horizontal, UIDevice.isIpad ? 20 : 20)
             }
-        } // NavigationView
+        } // NavigationStack
         .searchable(text: $searchText, placement: .navigationBarDrawer, prompt: "Search firstName")
         .onChange(of: searchText.capitalized) { _, searchText in
             predicate = searchText.isEmpty ? NSPredicate(value: true) : NSPredicate(format: "firstName BEGINSWITH %@", searchText)
