@@ -166,11 +166,14 @@ struct toDoView: View {
             🔴 Utføre
      56. 🟢 Widget som viser alle fødselsdagene i inneværende måned:
             🟢 Med alle familiens
-     58. 🔴 .
-            🔴 .
+     58. 🔴 CabinReservationView():
+            🔴 Endre skjermbildet.
+            🔴 Slette en reservasjon på oversikten
      59. 🔴 .
             🔴 .
-     60.  🔴 .
+     60. 🔴 .
+            🔴 .
+     61.  🔴 .
             🔴 .
     
     
