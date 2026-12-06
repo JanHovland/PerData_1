@@ -5,13 +5,12 @@
 //  Created by Jan Hovland on 15/11/2021.
 //
 
-import SwiftUI
 import CloudKit
+import SwiftUI
 
 var selectedRecordId: CKRecord.ID?
 
 struct CabinOverView: View {
-   
     @Environment(\.presentationMode) var presentationMode
     @Environment(\.colorScheme) var colorScheme
     
@@ -25,11 +24,10 @@ struct CabinOverView: View {
     @State private var isAlertActive = false
     @State private var recordID: CKRecord.ID?
     
-    
     var body: some View {
         NavigationStack {
             VStack {
-                ScrollView(showsIndicators: false) {
+                List {
                     ForEach(cabins) { cabin in
                         HStack {
                             HStack {
@@ -39,34 +37,34 @@ struct CabinOverView: View {
                             HStack {
                                 Spacer()
                                 Text(String(IntToDateString(int: cabin.fromDate)))
-                                    .font(.system(size: UIDevice.isIpad ? 18 :13, weight: .bold)).monospaced()
+                                    .font(.system(size: UIDevice.isIpad ? 18 : 13, weight: .bold)).monospaced()
                                 Spacer()
                             }
                             HStack {
                                 Spacer()
                                 Text(String(IntToDateString(int: cabin.toDate)))
-                                    .font(.system(size: UIDevice.isIpad ? 18 :13, weight: .bold)).monospaced()
+                                    .font(.system(size: UIDevice.isIpad ? 18 : 13, weight: .bold)).monospaced()
                                 Spacer()
                             }
                         }
                         .foregroundStyle(colorScheme == .dark ? .white : .black)
                         .gradientGlass()
                     }
-                    /// onDelete finnes bare i iOS
-                    .onDelete { (indexSet) in
+                    .onDelete { indexSet in
                         indexSetDelete = indexSet
                         recordID = cabins[indexSet.first!].recordID
                         cabins.removeAll()
-                        Task.init {
+                        Task {
                             await message = deleteCabin(recordID!)
                             title = "Delete a cabin"
                             isAlertActive.toggle()
-                            ///
-                            /// Viser resten av hytte reservasjonene
-                            ///
+                            //
+                            // Viser resten av hytte reservasjonene
+                            //
                             await refreshCabins()
                         }
                     }
+                    
                     .refreshable {
                         await refreshCabins()
                     }
@@ -89,8 +87,8 @@ struct CabinOverView: View {
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(action: {
-                        /// Rutine for å friske opp bruker oversikten
-                        Task.init {
+                        // Rutine for å friske opp bruker oversikten
+                        Task {
                             await refreshCabins()
                         }
                     }, label: {
@@ -104,7 +102,7 @@ struct CabinOverView: View {
     
     /// Rutine for å friske opp bildet
     func refreshCabins() async {
-        /// Sletter alt tidligere innhold i hytte
+        // Sletter alt tidligere innhold i hytte
         cabins.removeAll()
         indicatorShowing = true
         let predicate = NSPredicate(value: true)
@@ -123,30 +121,29 @@ struct CabinOverView: View {
             cabins = value.1
         }
     }
-    
 }
 
-func IntToDateString (int: Int) -> String {
+func IntToDateString(int: Int) -> String {
     if int > 0 {
         let str = String(int)
         let index3 = str.index(str.startIndex, offsetBy: 3)
         let index4 = str.index(str.startIndex, offsetBy: 4)
         let index5 = str.index(str.startIndex, offsetBy: 5)
         let index6 = str.index(str.startIndex, offsetBy: 6)
-        let month = Int(str[index4...index5]) ?? 0
-        let monthName : [String] = [String(localized: "jan"),
-                                    String(localized: "feb"),
-                                    String(localized: "mar"),
-                                    String(localized: "apr"),
-                                    String(localized: "may"),
-                                    String(localized: "jun"),
-                                    String(localized: "jul"),
-                                    String(localized: "aug"),
-                                    String(localized: "sep"),
-                                    String(localized: "oct"),
-                                    String(localized: "nov"),
-                                    String(localized: "dec")]
-        return str[index6...]  + ". " + monthName[month - 1] + " " + str[...index3]
+        let month = Int(str[index4 ... index5]) ?? 0
+        let monthName: [String] = [String(localized: "jan"),
+                                   String(localized: "feb"),
+                                   String(localized: "mar"),
+                                   String(localized: "apr"),
+                                   String(localized: "may"),
+                                   String(localized: "jun"),
+                                   String(localized: "jul"),
+                                   String(localized: "aug"),
+                                   String(localized: "sep"),
+                                   String(localized: "oct"),
+                                   String(localized: "nov"),
+                                   String(localized: "dec")]
+        return str[index6...] + ". " + monthName[month - 1] + " " + str[...index3]
     } else {
         return "0"
     }
