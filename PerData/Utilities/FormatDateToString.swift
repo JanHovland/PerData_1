@@ -108,3 +108,11 @@ extension Date {
         Calendar.current.timeZone.secondsFromGMT()
     }
 }
+
+func DateToInt(date: Date) -> Int64 {
+    // Create Date Formatter
+    let dateFormatter = DateFormatter()
+    // Set Date Format
+    dateFormatter.dateFormat = "YYYYMMdd"
+    return Int64(Int(dateFormatter.string(from: date)) ?? 0)
+}
