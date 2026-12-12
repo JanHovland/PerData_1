@@ -161,7 +161,7 @@ struct SignInView: View {
                         isAlertActive.toggle()
                     }
                 }, label: {
-                    Text("Sign Up")
+                    Text("Sign in")
                         .bold()
                         .padding()
                         .frame(minWidth: 300, maxWidth: 300)
@@ -241,36 +241,41 @@ func ConnectToInternet() -> (Bool, LocalizedStringKey) {
     let internetQueue = DispatchQueue(label: "InternetMonitor")
 
     var device: LocalizedStringKey = ""
-    ///
-    /// Only fires once:
-    ///
+
+    // Use a semaphore to wait briefly for the first path update instead of sleeping
+    let semaphore = DispatchSemaphore(value: 0)
+
+    // Only set a handler if none exists
     guard internetMonitor.pathUpdateHandler == nil else {
         return (hasConnectionPath, device)
     }
+
     internetMonitor.pathUpdateHandler = { update in
-        if update.status == .satisfied {
-            hasConnectionPath = true
-        } else {
-            hasConnectionPath = false
+        hasConnectionPath = (update.status == .satisfied)
+        semaphore.signal()
+    }
+
+    internetMonitor.start(queue: internetQueue)
+
+    // Wait up to 300ms for the first update
+    _ = semaphore.wait(timeout: .now() + .milliseconds(300))
+
+    #if os(iOS)
+    if hasConnectionPath == false {
+        if UIDevice.current.localizedModel == "iPhone" {
+            device = "iPhone"
+        } else if UIDevice.current.localizedModel == "iPad" {
+            device = "iPad"
         }
     }
-    internetMonitor.start(queue: internetQueue)
-    ///
-    /// Legger inn en forsinkelse på 0.25 sekund
-    /// Uten denne, kan det komme melding selv om Internett er tilhjengelig
-    usleep(25000) /// 0.25
-    #if os(iOS)
-        if hasConnectionPath == false {
-            if UIDevice.current.localizedModel == "iPhone" {
-                device = "iPhone"
-            } else if UIDevice.current.localizedModel == "iPad" {
-                device = "iPad"
-            }
-        }
     #elseif os(macOS)
-        if hasConnectionPath == false {
-            device = "iMac"
-        }
+    if hasConnectionPath == false {
+        device = "iMac"
+    }
     #endif
+
+    // Cancel the monitor to avoid leaking a long-lived listener from a sync function
+    internetMonitor.cancel()
+
     return (hasConnectionPath, device)
 }
