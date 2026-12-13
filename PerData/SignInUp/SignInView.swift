@@ -190,9 +190,6 @@ struct SignInView: View {
                 .sheet(isPresented: $runPerData, content: {
                     PersonData()
                 })
-                .sheet(isPresented: $runSignUpView, content: {
-                    SignUpView()
-                })
             }
         }
         .foregroundStyle(colorScheme == .dark ? .white : .black)
