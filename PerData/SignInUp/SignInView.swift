@@ -51,25 +51,78 @@ struct SignInView: View {
     
     @Environment(\.colorScheme) var colorScheme
     
+    @MainActor
+    func signIn() async {
+        // 1) Validate inputs
+        guard userRecord.firstName.count > 0,
+              userRecord.lastName.count > 0,
+              userRecord.passWord.count > 0 else {
+            title = "Missing value(s)"
+            message = "All the fields must have a value"
+            isAlertActive = true
+            return
+        }
+
+        // 2) Check if user exists
+        do {
+            let existResult: (LocalizedStringKey, Bool) = await userRecordExist(userRecord)
+            if existResult.0 != "" {
+                title = "Error looking for userRecord"
+                message = existResult.0
+                isAlertActive = true
+                return
+            }
+        }
+
+        // 3) Fetch record ID
+        do {
+            let recordResult: (LocalizedStringKey, CKRecord.ID?) = await userRecordRecordID(userRecord)
+            if recordResult.0 != "" {
+                title = "Error message from the Server"
+                message = recordResult.0
+                isAlertActive = true
+                return
+            }
+            guard let recordID = recordResult.1 else {
+                title = "Unknown userRecord"
+                message = recordResult.0
+                isAlertActive = true
+                return
+            }
+            self.recordID = recordID
+        }
+
+        // 4) Fetch full user data
+        do {
+            let fetchResult: (LocalizedStringKey, UserRecord) = await findUserRecord(userRecord: userRecord)
+            if fetchResult.0 != "" {
+                title = "Error message from the Server"
+                message = fetchResult.0
+                isAlertActive = true
+                return
+            }
+            userRecord = fetchResult.1
+        }
+
+        // 5) Success — present the next screen
+        runPerData = true
+    }
+    
     var body: some View {
         
         VStack (alignment: .center) {
-            //            if isConnected && onCellular  == false {
-            //                Text("\(device) is connected via cellular")
-            //            } else if isConnected && isOnWifi {
-            //                Text("\(device) is connected via Wi-Fi")
-            //            } else {
-            //                Text("\(device) is not connected")
-            //            }
-            
+
             if isConnected && isOnWifi {
-                Text("\(device) is connected via Wi-Fi")
+                let m = String(localized: "is connected via Wi-Fi.")
+                Text("\(device) \(m)")
             }
             else if isConnected && isOnCellular {
-                Text("\(device) is connected via Cellular")
+                let m = String(localized: "is connected via Cellular.")
+                Text("\(device) \(m)")
             }
             else {
-                Text("\(device) is not connected")
+                let m = String(localized: "is not connected.")
+                Text("\(device)  \(m)")
             }
 
             
@@ -133,58 +186,8 @@ struct SignInView: View {
                 .padding(.bottom, 30)
                 
                 Button (action: {
-                    if userRecord.firstName.count > 0,
-                       userRecord.lastName.count > 0,
-                       userRecord.passWord.count > 0 {
-                        
-                        ///
-                        ///Finnes denne brukeren?
-                        ///
-                        
-                        Task.init {
-                            var value: (LocalizedStringKey, Bool)
-                            await value = userRecordExist(userRecord)
-                            
-                            if value.0 != "" {
-                                title = "Error looking for userRecord"
-                                message = value.0
-                                isAlertActive.toggle()
-                            } else {
-                                
-                                /// Finn RecordID
-                                
-                                var value: (LocalizedStringKey, CKRecord.ID?)
-                                await value = userRecordRecordID(userRecord)
-                                if value.0 != "" {
-                                    message = value.0
-                                    title = "Error message from the Server"
-                                    isAlertActive.toggle()
-                                } else {
-                                    recordID = value.1
-                                    if recordID != nil {
-                                        var value: (LocalizedStringKey, UserRecord)
-                                        await value = findUserRecord(userRecord: userRecord)
-                                        if value.0 != "" {
-                                            message = value.0
-                                            title = "Error message from the Server"
-                                            isAlertActive.toggle()
-                                        } else {
-                                            userRecord = value.1
-                                        }
-                                        /// Starter PerDate()
-                                        runPerData.toggle()
-                                    } else {
-                                        message = value.0
-                                        title = "Unknown userRecord"
-                                        isAlertActive.toggle()
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        title = "Missing value(s)"
-                        message = "All the fields must have a value"
-                        isAlertActive.toggle()
+                    Task {
+                        await signIn()
                     }
                 }, label: {
                     Text("Sign in")
@@ -303,3 +306,4 @@ func ConnectToInternet() -> (hasConnection: Bool, device: String, isOnCellular: 
 
     return (isConnected, device, isOnCellular, isExpensive, isOnWifi)
 }
+
