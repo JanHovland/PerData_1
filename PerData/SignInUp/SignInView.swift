@@ -23,8 +23,15 @@ struct SignInView: View {
     
     @State private var title: LocalizedStringKey = ""
     @State private var message: LocalizedStringKey = ""
-    @State private var device: LocalizedStringKey = ""
-    @State private var hasConnectionPath = false
+    @State var device: String = ""
+    @State var onCellular: Bool = false
+    @State var isOnCellular: Bool = false
+    @State var isExpensive: Bool = false
+    @State var isConstrained: Bool = false
+    @State var isConnected = false
+    @State var isOnWifi: Bool = false
+    
+    
     @State private var userRecord = UserRecord(firstName: "Jan",
                                                lastName: "Hovland",
                                                email: "jan.hovland@lyse.net",
@@ -43,10 +50,29 @@ struct SignInView: View {
     @State private var hasInternet: Bool = false
     
     @Environment(\.colorScheme) var colorScheme
-        
+    
     var body: some View {
         
         VStack (alignment: .center) {
+            //            if isConnected && onCellular  == false {
+            //                Text("\(device) is connected via cellular")
+            //            } else if isConnected && isOnWifi {
+            //                Text("\(device) is connected via Wi-Fi")
+            //            } else {
+            //                Text("\(device) is not connected")
+            //            }
+            
+            if isConnected && isOnWifi {
+                Text("\(device) is connected via Wi-Fi")
+            }
+            else if isConnected && isOnCellular {
+                Text("\(device) is connected via Cellular")
+            }
+            else {
+                Text("\(device) is not connected")
+            }
+
+            
             if hasInternet {
                 HeadingView(heading: "Sign in CloudKit")
                 HStack {
@@ -196,18 +222,17 @@ struct SignInView: View {
         .sheet(isPresented: $runSignUpView, content: {
             SignUpView()
         })
-        
         .task {
             ///
             /// Sjekker om internet er tilkoplet:
             ///
-            var value: (Bool, LocalizedStringKey)
-            value = ConnectToInternet()
-            if value.0 == false {
-                title = value.1
-                message = LocalizedStringKey("\(String(localized: "No Internet connection for this device."))\(String(localized: "SignInView closes."))")
-                isAlertActive.toggle()
-            } else {
+            let value = ConnectToInternet()
+            isConnected = value.0
+            device = value.1
+            isOnCellular = value.2
+            isExpensive = value.3
+            isOnWifi = value.4
+            if isConnected {
                 hasInternet = true
             }
         }
@@ -231,24 +256,30 @@ struct HeadingView: View {
     }
 }
 
-func ConnectToInternet() -> (Bool, LocalizedStringKey) {
-    var hasConnectionPath = false
+func ConnectToInternet() -> (hasConnection: Bool, device: String, isOnCellular: Bool, isExpensive: Bool, isOnWifi: Bool) {
+    var isConnected = false
+    var isOnCellular = false
+    var isOnWifi = false
 
     let internetMonitor = NWPathMonitor()
     let internetQueue = DispatchQueue(label: "InternetMonitor")
 
-    var device: LocalizedStringKey = ""
+    var device: String = ""
+    var isExpensive = false
 
     // Use a semaphore to wait briefly for the first path update instead of sleeping
     let semaphore = DispatchSemaphore(value: 0)
 
     // Only set a handler if none exists
     guard internetMonitor.pathUpdateHandler == nil else {
-        return (hasConnectionPath, device)
+        return (isConnected, device, isOnCellular, isExpensive, isOnWifi)
     }
 
     internetMonitor.pathUpdateHandler = { update in
-        hasConnectionPath = (update.status == .satisfied)
+        isConnected = (update.status == .satisfied)
+        isOnCellular = update.usesInterfaceType(.cellular)
+        isExpensive = update.isExpensive
+        isOnWifi = update.usesInterfaceType(.wifi)
         semaphore.signal()
     }
 
@@ -258,21 +289,17 @@ func ConnectToInternet() -> (Bool, LocalizedStringKey) {
     _ = semaphore.wait(timeout: .now() + .milliseconds(300))
 
     #if os(iOS)
-    if hasConnectionPath == false {
         if UIDevice.current.localizedModel == "iPhone" {
             device = "iPhone"
         } else if UIDevice.current.localizedModel == "iPad" {
             device = "iPad"
         }
-    }
     #elseif os(macOS)
-    if hasConnectionPath == false {
         device = "iMac"
-    }
     #endif
 
     // Cancel the monitor to avoid leaking a long-lived listener from a sync function
     internetMonitor.cancel()
 
-    return (hasConnectionPath, device)
+    return (isConnected, device, isOnCellular, isExpensive, isOnWifi)
 }
