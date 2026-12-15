@@ -551,10 +551,10 @@
 "Send email"  = "Send e-Post";
 
 /* No comment provided by engineer. */
-"is connected via Wi-Fi."  = "er koblet til via Wi-Fi.";
+"is connected via Wi-Fi."  = "er koblet til trådløst nett.";
 
 /* No comment provided by engineer. */
-"is connected via Cellular."  = "er koblet til via mobil-nettet.";
+"is connected via Cellular."  = "er koblet til mobil data.";
 /* No comment provided by engineer. */
 "is not connected."  = "er ikke tilkoblet.";
 
