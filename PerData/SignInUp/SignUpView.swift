@@ -10,160 +10,153 @@ import CloudKit
 
 struct SignUpView : View {
     
-    @Environment(\.presentationMode) var presentationMode
-    @Environment(\.colorScheme) var colorScheme
-    
-    @State private var name: String = ""
-    @State private var email: String = ""
-    @State private var passWord: String = ""
-    @State private var image = UIImage()
-    @State private var userRecord = UserRecord(firstName: "",
-                                               lastName: "",
-                                               email: "",
-                                               passWord: "",
-                                               image: nil)
-    
-    @State private var indicatorShowing = false
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+
+    @State private var userRecord = UserRecord(firstName: "", lastName: "", email: "", passWord: "", image: nil)
     @State private var showSheetImagePicker = false
     @State private var isAlertActive = false
-
-    @State private var title: LocalizedStringKey = ""
+    @State private var title: String = ""
     @State private var message: LocalizedStringKey = ""
     @State private var recordID: CKRecord.ID?
-    
+    @State private var indicatorShowing = false
+    @State private var selectedImage = UIImage()
+
     var body: some View {
         NavigationStack {
-            VStack {
-                ZStack {
-                    if  userRecord.image != nil {
-                        Image(uiImage: userRecord.image!)
-                            .resizable()
-                            .frame(width: 80, height: 80, alignment: .center)
-                            .clipShape(Circle())
-                            .overlay(Circle().stroke(Color.gray, lineWidth: 1))
-                            .onTapGesture {
-                                showSheetImagePicker.toggle()
-                            }
-                    } else {
-                        ZStack {
-                            Text("Select\nimage")
-                                .font(Font.footnote.weight(.medium))
-                            Image(uiImage: image)
-                                .resizable()
-                                .frame(width: 80, height: 80, alignment: .center)
-                                .clipShape(Circle())
-                                .overlay(Circle().stroke(Color.gray, lineWidth: 1))
-                        }
-                    }
-                }
-                .padding(.top, 40)
-                .padding(.bottom, 40)
-                .onTapGesture {
-                    showSheetImagePicker.toggle()
-                }
-                .sheet(isPresented: $showSheetImagePicker, content: {
-                    ImagePicker(sourceType: .photoLibrary, selectedImage: $image, image: $userRecord.image)
-                })
-                VStack {
-                    
-                    HStack {
-                        Image(systemName: "person.circle")
-                            .font(.headline)
-                        TextField("username", text: $userRecord.firstName)
-                    }
-                    .padding(7)
-                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.gray, lineWidth: 1))
-                    
-                    HStack {
-                        Image(systemName: "person.circle")
-                            .font(.headline)
-                        TextField("username", text: $userRecord.lastName)
-                    }
-                    .padding(7)
-                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.gray, lineWidth: 1))
-                    
-                    HStack {
-                        Image(systemName: "envelope")
-                            .font(.headline)
-                        TextField("email", text: $userRecord.email)
-                    }
-                    .padding(7)
-                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.gray, lineWidth: 1))
-                    
-                    HStack {
-                        Image(systemName: "lock.circle")
-                            .font(.headline)
-                        SecureField("Enter passWord", text: $userRecord.passWord)
-                    }
-                    .padding(7)
-                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.gray, lineWidth: 1))
-                }
+            VStack(spacing: 24) {
+                profileImageView
+
+                fieldsView
+
                 Spacer(minLength: 50)
             }
-            .padding(.leading, 10)
-            .padding(.trailing, 10)
-            .navigationBarTitle("Add a new User", displayMode: .inline)
-            .navigationBarItems(leading:
-                                    Button(action: {
-                                        /// Rutine for å returnere til personoversikten
-                                        presentationMode.wrappedValue.dismiss()
-                                    }, label: {
-                                        HStack {
-                                            ReturnFromMenuView(text: "SignInView")
-                                        }
-                                    })
-                                ,trailing:
-                                    Button(action: {
-                /// Rutine for å legge til en bruker
-                if userRecord.firstName.count > 0,
-                   userRecord.lastName.count > 0,
-                   userRecord.email.count > 0,
-                   userRecord.passWord.count > 0 {
-                    indicatorShowing = true
-                    ///
-                    ///  Finnes denne brukeren fra før?
-                    ///
-                    Task.init {
-                        var value: (LocalizedStringKey, CKRecord.ID?)
-                        await value = userRecordRecordID(userRecord)
-                        if value.0 != "" {
-                            message = value.0
-                            title = "Error message from the Server"
-                            isAlertActive.toggle()
-                        } else {
-                            recordID = value.1
-                            if recordID != nil {
-                                message = "This userRecord exists"
-                                title = "UserRecord"
-                                isAlertActive.toggle()
-                            } else {
-                                userRecord.recordID = recordID
-                                await message = saveUserRecord(userRecord)
-                                title = "Save"
-                                isAlertActive.toggle()
-                            }
-                        }
+            .padding(.horizontal, 10)
+            .navigationTitle("Add a new User")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { dismiss() } label: {
+                        ReturnFromMenuView(text: "SignInView")
                     }
-
-                } else {
-                    title = "Missing value(s)"
-                    message = "All the fields must have a value"
-                    isAlertActive.toggle()
                 }
-            }, label: {
-                Text("Add user")
-                    .font(Font.headline.weight(.light))
-            })
-                                
-            )
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Create Account") {
+                        guard isValidForm else {
+                            title = "Missing value(s)"
+                            message = "All the fields must have a value"
+                            isAlertActive = true
+                            return
+                        }
+                        indicatorShowing = true
+                        Task { await handleAddUser() }
+                    }
+                    .disabled(!isValidForm)
+                }
+            }
+            .sheet(isPresented: $showSheetImagePicker) {
+                ImagePicker(sourceType: .photoLibrary, selectedImage: $selectedImage, image: $userRecord.image)
+            }
+            .overlay {
+                if indicatorShowing {
+                    ProgressView().progressViewStyle(.circular)
+                }
+            }
+            .alert(title, isPresented: $isAlertActive) {
+                Button("OK", action: {})
+            } message: {
+                Text(message)
+            }
         }
-        .foregroundStyle(colorScheme == .dark ? .white : .black)
-        .alert(title, isPresented: $isAlertActive) {
-            Button("OK", action: {})
-        } message: {
-            Text(message)
-        }
+    }
 
+    private var profileImageView: some View {
+        Group {
+            if let img = userRecord.image {
+                Image(uiImage: img)
+                    .resizable()
+            } else {
+                Image(systemName: "person.circle")
+                    .resizable()
+                    .font(Font.title.weight(.ultraLight)) 
+            }
+        }
+        .frame(width: 80, height: 80)
+        .clipShape(Circle())
+        .overlay(Circle().stroke(Color.gray, lineWidth: 1))
+        .contentShape(Circle())
+        .onTapGesture { showSheetImagePicker.toggle() }
+        .accessibilityLabel(userRecord.image == nil ? "Select profile image" : "Change profile image")
+        .padding(.vertical, 40)
+    }
+
+    private var fieldsView: some View {
+        VStack(spacing: 10) {
+            HStack {
+                Image(systemName: "person.circle").font(.headline)
+                TextField("First name", text: $userRecord.firstName)
+                    .textContentType(.givenName)
+            }
+            .padding(7)
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.gray, lineWidth: 1))
+
+            HStack {
+                Image(systemName: "person.circle").font(.headline)
+                TextField("Last name", text: $userRecord.lastName)
+                    .textContentType(.familyName)
+            }
+            .padding(7)
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.gray, lineWidth: 1))
+
+            HStack {
+                Image(systemName: "envelope").font(.headline)
+                TextField("Email", text: $userRecord.email)
+                    .textContentType(.emailAddress)
+                    .keyboardType(.emailAddress)
+                    .autocapitalization(.none)
+                    .disableAutocorrection(true)
+            }
+            .padding(7)
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.gray, lineWidth: 1))
+
+            HStack {
+                Image(systemName: "lock.circle").font(.headline)
+                SecureField("Enter password", text: $userRecord.passWord)
+                    .textContentType(.newPassword)
+            }
+            .padding(7)
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.gray, lineWidth: 1))
+        }
+    }
+
+    private var isValidForm: Bool {
+        !userRecord.firstName.isEmpty &&
+        !userRecord.lastName.isEmpty &&
+        !userRecord.email.isEmpty &&
+        !userRecord.passWord.isEmpty
+    }
+
+    @MainActor
+    private func handleAddUser() async {
+        defer { indicatorShowing = false }
+        let value = await userRecordRecordID(userRecord)
+        if value.0 != "" {
+            message = value.0
+            title = "Error message from the Server"
+            isAlertActive = true
+        } else {
+            recordID = value.1
+            if recordID != nil {
+                message = "This userRecord exists"
+                title = "UserRecord"
+                isAlertActive = true
+            } else {
+                userRecord.recordID = recordID
+                message = await saveUserRecord(userRecord)
+                title = "Save"
+                isAlertActive = true
+            }
+        }
     }
 }
 

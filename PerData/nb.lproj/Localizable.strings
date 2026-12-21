@@ -555,7 +555,23 @@
 
 /* No comment provided by engineer. */
 "is connected via Cellular."  = "er koblet til mobil data.";
+
 /* No comment provided by engineer. */
 "is not connected."  = "er ikke tilkoblet.";
 
+/* No comment provided by engineer. */
+"Create Account" = "Opprette bruker";
 
+/* No comment provided by engineer. */
+"Select profile image" = "Velg profil bilde";
+
+/* No comment provided by engineer. */
+"Change profile image" = "Endre profil bilde";
+
+/* No comment provided by engineer. */
+"First name" = "Fornavn";
+
+/* No comment provided by engineer. */
+"Last name" = "Etternavn";
+
+ 
