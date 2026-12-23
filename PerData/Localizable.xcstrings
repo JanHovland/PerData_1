@@ -1,0 +1,1751 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " "
+          }
+        }
+      }
+    },
+    "%@" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
+    "%@  %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@  %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@  %2$@"
+          }
+        }
+      }
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%lld %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld %2$@"
+          }
+        }
+      }
+    },
+    "+%lld %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "+%1$lld %2$@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%1$lld %2$@"
+          }
+        }
+      }
+    },
+    "A new Person" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ny person"
+          }
+        }
+      }
+    },
+    "Add a new User" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legg til en ny bruker"
+          }
+        }
+      }
+    },
+    "Address" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse"
+          }
+        }
+      }
+    },
+    "Alive" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avdød"
+          }
+        }
+      }
+    },
+    "All cabins have been deleted" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle hyttereservasjonene er slettet."
+          }
+        }
+      }
+    },
+    "All the fields must have a value" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle feltene må ha verdi."
+          }
+        }
+      }
+    },
+    "apr" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "apr"
+          }
+        }
+      }
+    },
+    "aug" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aug"
+          }
+        }
+      }
+    },
+    "Backups the cabins to Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hyttereservasjon backup to Json"
+          }
+        }
+      }
+    },
+    "Backups the persons to Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person backup to Json"
+          }
+        }
+      }
+    },
+    "Backups the userRecords to Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruker backup to Json"
+          }
+        }
+      }
+    },
+    "Birthday" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fødselsdager"
+          }
+        }
+      }
+    },
+    "Birthday greetings" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bursdag hilsen"
+          }
+        }
+      }
+    },
+    "Birthdays" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fødselsdager"
+          }
+        }
+      }
+    },
+    "Birthdays in" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fødselsdager i"
+          }
+        }
+      }
+    },
+    "Cabin" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hytte"
+          }
+        }
+      }
+    },
+    "Cabin backup til Json fil" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup hytte reservasjoner til json"
+          }
+        }
+      }
+    },
+    "Cabin backup to Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup hytte reservasjoner til json"
+          }
+        }
+      }
+    },
+    "Cabin OverView" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hytte reservasjoner"
+          }
+        }
+      }
+    },
+    "Cabin reservation" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hytte reservasjon"
+          }
+        }
+      }
+    },
+    "Cabin reservation saved" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hytte reservasjonen er lagret"
+          }
+        }
+      }
+    },
+    "Cabin update Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppdater hytte reservasjon til json"
+          }
+        }
+      }
+    },
+    "Can not delete a person without a record ID." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan ikke slette en person uten record ID"
+          }
+        }
+      }
+    },
+    "Can not delete a user without a record ID." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan  ikke slette en bruker uten record ID"
+          }
+        }
+      }
+    },
+    "Can't send emails from this device" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan ikke sende epost fra denne enheten"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avbryt"
+          }
+        }
+      }
+    },
+    "Change profile image" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bytte profil bilde"
+          }
+        }
+      }
+    },
+    "City" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By"
+          }
+        }
+      }
+    },
+    "CityNumber" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PoNr"
+          }
+        }
+      }
+    },
+    "Configuration" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konfigurering"
+          }
+        }
+      }
+    },
+    "Confirm delete" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekreft slett"
+          }
+        }
+      }
+    },
+    "Congratulation so much on your birthday " : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratulerer så mye med fødselsdagen din "
+          }
+        }
+      }
+    },
+    "Create a new account?" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opprette en ny bruker"
+          }
+        }
+      }
+    },
+    "Create Account" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opprette bruker"
+          }
+        }
+      }
+    },
+    "Date of birth" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Førselsdato"
+          }
+        }
+      }
+    },
+    "dec" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "des"
+          }
+        }
+      }
+    },
+    "Delete a cabin" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slett en hytte reservasjon"
+          }
+        }
+      }
+    },
+    "Delete a person" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slett en person"
+          }
+        }
+      }
+    },
+    "Delete a user" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slett en bruker"
+          }
+        }
+      }
+    },
+    "Delete UserRecord" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slett en userRecord"
+          }
+        }
+      }
+    },
+    "Deseased" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avdød"
+          }
+        }
+      }
+    },
+    "email" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "epost"
+          }
+        }
+      }
+    },
+    "Email" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "epost"
+          }
+        }
+      }
+    },
+    "Enter password" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legg inn passord"
+          }
+        }
+      }
+    },
+    "Enter passWord" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legg inn passord"
+          }
+        }
+      }
+    },
+    "Error Cabin reservation" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feil med hytte reservasjonen"
+          }
+        }
+      }
+    },
+    "Error eMail" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feil med epost"
+          }
+        }
+      }
+    },
+    "Error looking for userRecord" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feil ved oppslag på userRecord"
+          }
+        }
+      }
+    },
+    "Error message from the Server" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feilmelding fra server"
+          }
+        }
+      }
+    },
+    "Error trying parse json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feil med parsing av json"
+          }
+        }
+      }
+    },
+    "Error trying parse Json file" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feil med parsing av json"
+          }
+        }
+      }
+    },
+    "Favorite Emoji" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emoji favoritt"
+          }
+        }
+      }
+    },
+    "feb" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "feb"
+          }
+        }
+      }
+    },
+    "Fetching asset failed" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feil ved henting av asset"
+          }
+        }
+      }
+    },
+    "Field 'createdBy' is not marked queryable" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feltet ’creatatedBy’ er ikke merket queryable"
+          }
+        }
+      }
+    },
+    "First name" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fornavn"
+          }
+        }
+      }
+    },
+    "First- and LastName must both have values." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For-og etternavn må begge ha verdier"
+          }
+        }
+      }
+    },
+    "FirstName" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fornavn"
+          }
+        }
+      }
+    },
+    "From date" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fra dato"
+          }
+        }
+      }
+    },
+    "From date / To date" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fra dato / til dato"
+          }
+        }
+      }
+    },
+    "From date must be earlier than To date." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fra dato må være tidligere enn til dato"
+          }
+        }
+      }
+    },
+    "From Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fra json"
+          }
+        }
+      }
+    },
+    "Gender" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kjønn"
+          }
+        }
+      }
+    },
+    "hits" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "treff"
+          }
+        }
+      }
+    },
+    "If the person exists, the person will be modified and the original image kept. Please note that if the Person table is empty, the Json backup does not have image information!\nYou can call the update several times." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis personen finnes, vil vedkommende bli endret, mens det opprinnelige bildet beholdes. Vær oppmerksom på at hvis tabellen «Person» er tom, inneholder ikke JSON-sikkerhetskopien informasjon om bilder!\nDu kan kalle oppdateringen flere ganger."
+          }
+        }
+      }
+    },
+    "is connected via Cellular." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "er tilkoplet via mobil data"
+          }
+        }
+      }
+    },
+    "is connected via Wi-Fi." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "er tilkoplet via trådløst nett"
+          }
+        }
+      }
+    },
+    "is not connected." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "er ikke tilkoplet."
+          }
+        }
+      }
+    },
+    "jan" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jan"
+          }
+        }
+      }
+    },
+    "Json backup person" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Json backup person"
+          }
+        }
+      }
+    },
+    "Json update person" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Json update person"
+          }
+        }
+      }
+    },
+    "jul" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jul"
+          }
+        }
+      }
+    },
+    "jun" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jn"
+          }
+        }
+      }
+    },
+    "Last name" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etter navn"
+          }
+        }
+      }
+    },
+    "LastName" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etter navn"
+          }
+        }
+      }
+    },
+    "Mail" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ePost"
+          }
+        }
+      }
+    },
+    "Man" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mann"
+          }
+        }
+      }
+    },
+    "mar" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mar"
+          }
+        }
+      }
+    },
+    "may" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mai"
+          }
+        }
+      }
+    },
+    "Missing personal email" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mangler personlig ePost"
+          }
+        }
+      }
+    },
+    "Missing phonenumber" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mangler mobiler"
+          }
+        }
+      }
+    },
+    "Missing value(s)" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manglende verdier"
+          }
+        }
+      }
+    },
+    "Missing values." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manglende verdier"
+          }
+        }
+      }
+    },
+    "Modify" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endre"
+          }
+        }
+      }
+    },
+    "Modify person" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endre person"
+          }
+        }
+      }
+    },
+    "Modify userRecord" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endre userRecord"
+          }
+        }
+      }
+    },
+    "more" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mer"
+          }
+        }
+      }
+    },
+    "Municipality" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommune"
+          }
+        }
+      }
+    },
+    "MunicipalityNumber" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konnune nummer"
+          }
+        }
+      }
+    },
+    "Name must contain a value." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navnet må ha en verdi."
+          }
+        }
+      }
+    },
+    "New person" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ny perosn"
+          }
+        }
+      }
+    },
+    "No" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nei"
+          }
+        }
+      }
+    },
+    "No birthdays" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen fødselsdager"
+          }
+        }
+      }
+    },
+    "No name selected" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen navn er valgt"
+          }
+        }
+      }
+    },
+    "nov" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nov"
+          }
+        }
+      }
+    },
+    "Number of persons saved/modified from the Json backup file: %lld" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antall personer lagret/endret fra JSON backup:%lld"
+          }
+        }
+      }
+    },
+    "Number of userRecords saved/modified from the Json backup file: %lld" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antall userRecords lagret/endret fra JSON backup: %lld"
+          }
+        }
+      }
+    },
+    "oct" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "okt"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "PassWord" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passord"
+          }
+        }
+      }
+    },
+    "Person" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person"
+          }
+        }
+      }
+    },
+    "Person already exists" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personen finnes allerede"
+          }
+        }
+      }
+    },
+    "Person backup to Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person backup til Json"
+          }
+        }
+      }
+    },
+    "Person exists" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personen finnes"
+          }
+        }
+      }
+    },
+    "PersonOverView" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person oversikt"
+          }
+        }
+      }
+    },
+    "Phonenumber" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mobil nr"
+          }
+        }
+      }
+    },
+    "Refresh" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frisk opp"
+          }
+        }
+      }
+    },
+    "Request failed with http status code 503" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forespørselen feilet med status code 503"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagre"
+          }
+        }
+      }
+    },
+    "Search firstName" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søk etter fornavn"
+          }
+        }
+      }
+    },
+    "Search zipcode" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søk etter post nr"
+          }
+        }
+      }
+    },
+    "Search ZipCode..." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søk etter post nr…"
+          }
+        }
+      }
+    },
+    "Select\nimage" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velg bilde"
+          }
+        }
+      }
+    },
+    "Select profile image" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "velg profil bilde"
+          }
+        }
+      }
+    },
+    "Send email" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send ePost"
+          }
+        }
+      }
+    },
+    "sep" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sep"
+          }
+        }
+      }
+    },
+    "Show deseased" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis død"
+          }
+        }
+      }
+    },
+    "Show mail view" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis oversikt ePost"
+          }
+        }
+      }
+    },
+    "Sign in" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logg inn"
+          }
+        }
+      }
+    },
+    "Sign in CloudKit" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logg inn på CloudKit"
+          }
+        }
+      }
+    },
+    "SignInView" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Innlogging"
+          }
+        }
+      }
+    },
+    "Store" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagre"
+          }
+        }
+      }
+    },
+    "Store/Restore" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagre / hente"
+          }
+        }
+      }
+    },
+    "The Cabin backup to Json is finished." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hyttereservasjonene er lagret i json"
+          }
+        }
+      }
+    },
+    "The cabin has been deleted" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hyttereservasjonen er slettet"
+          }
+        }
+      }
+    },
+    "The cabin has been modified in CloudKit" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hyttereservasjonen er endret i CloudKit"
+          }
+        }
+      }
+    },
+    "The cabin has been saved in CloudKit" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hyttereservasjonen er lagret i CloudKit"
+          }
+        }
+      }
+    },
+    "The Cabin table in CloudKit is still empty.\nTry again in a litte while." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabellen Cabin i CloudKit er fremdeles tom.\nPrøv igjen om en liten stund."
+          }
+        }
+      }
+    },
+    "The Person backup to Json is finished." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sikkerhetskopieringen av personer til JSON er fullført."
+          }
+        }
+      }
+    },
+    "The person has been deleted" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personen er slettet"
+          }
+        }
+      }
+    },
+    "The person has been modified in CloudKit" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personen er oppdatert i CloudKit"
+          }
+        }
+      }
+    },
+    "The person has been saved in CloudKit" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personen er lagret i CloudKit"
+          }
+        }
+      }
+    },
+    "The Person table in CloudKit is still empty.\nTry again in a litte while." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabellen Person i CloudKit er fremdeles tom.\nPrøv igjen om en liten stund."
+          }
+        }
+      }
+    },
+    "The user has been deleted" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brukeren er slettet"
+          }
+        }
+      }
+    },
+    "The user has been modified in CloudKit" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brukeren er endret i CloudKit"
+          }
+        }
+      }
+    },
+    "The userRecord backup to Json is finished." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sikkerhetskopieringen av userRecord til JSON er fullført."
+          }
+        }
+      }
+    },
+    "The userRecord has been saved in CloudKit" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UserRecord er lagret i CloudKit"
+          }
+        }
+      }
+    },
+    "The userRecord table in CloudKit is still empty.\nTry again in a litte while." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabellen userRecord i CloudKit er fremdeles tom.\nPrøv igjen om en liten stund."
+          }
+        }
+      }
+    },
+    "This is an example widget." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dette er et eksempel på en widget"
+          }
+        }
+      }
+    },
+    "This person is deleted" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne personen er slettet"
+          }
+        }
+      }
+    },
+    "This record was saved earlier" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne record er lagret tidligere"
+          }
+        }
+      }
+    },
+    "This user is deleted" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brukeren er slettet"
+          }
+        }
+      }
+    },
+    "This userRecord exists" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brukeren finnes fra før"
+          }
+        }
+      }
+    },
+    "To date" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Til dato"
+          }
+        }
+      }
+    },
+    "To Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Til Json"
+          }
+        }
+      }
+    },
+    "ToDo" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppgaver"
+          }
+        }
+      }
+    },
+    "Unknown json file" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukjent json fil"
+          }
+        }
+      }
+    },
+    "Unknown Json file" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukjent json fil"
+          }
+        }
+      }
+    },
+    "Unknown userRecord" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukjent userRecord"
+          }
+        }
+      }
+    },
+    "Update" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppdater"
+          }
+        }
+      }
+    },
+    "Update Cabin from Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppdater hytte reservasjoner fra json"
+          }
+        }
+      }
+    },
+    "Update from Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppdater fra json"
+          }
+        }
+      }
+    },
+    "Update Persons from a Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update personene fra json"
+          }
+        }
+      }
+    },
+    "User backup til Json fil" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup brukere til Json fil"
+          }
+        }
+      }
+    },
+    "User Details" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruker detaljer"
+          }
+        }
+      }
+    },
+    "User OverView" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruker oversikt"
+          }
+        }
+      }
+    },
+    "username" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "brukernavn"
+          }
+        }
+      }
+    },
+    "UserRecord" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup UserRecord to Json"
+          }
+        }
+      }
+    },
+    "UserRecord backup to Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruker backup Json"
+          }
+        }
+      }
+    },
+    "UserRecord update Json" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppdater Json for brukere"
+          }
+        }
+      }
+    },
+    "UserRecords" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UserRecords"
+          }
+        }
+      }
+    },
+    "Woman" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kvinne"
+          }
+        }
+      }
+    },
+    "years" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "år"
+          }
+        }
+      }
+    },
+    "Yes" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
+          }
+        }
+      }
+    },
+    "You can call the update several times." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan kjøre oppdatering flere ganger."
+          }
+        }
+      }
+    },
+    "ZipCode" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZipCode"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

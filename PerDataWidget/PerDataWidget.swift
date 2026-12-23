@@ -80,12 +80,11 @@ struct PerDataWidgetEntryView: View {
         let month = FormatDateToString(date: entry.date, format: "MMMM", timeZoneIdentifier: "Europe/Oslo")
         let month1 = FormatDateToString(date: entry.date, format: "MMM", timeZoneIdentifier: "Europe/Oslo")
         HStack(spacing: 0) {
-            let b = String(localized: (family == .systemSmall ? String.LocalizationValue("Birthdays") : String.LocalizationValue("Birthdays in ")))
             if family == .systemSmall {
-                Text("\(b) \(month1)")
+                Text("\(String(localized: "Birthdays")) \(month1)")
                     .font(.system(size: 13)).fontWeight(.bold)
             } else {
-                Text("\(b)\(month)")
+                Text("\(String(localized: "Birthdays in")) \(month)")
                     .font(.headline)
             }
         }

@@ -38,7 +38,7 @@ struct ZipCodeZoom: View {
                 ScrollView(showsIndicators: false) {
                     // Antall treff
                     HStack {
-                        Text("\(results.count) \(String(localized: "treff"))")
+                        Text("\(results.count) \(String(localized: "hits"))")
                             .foregroundStyle(.secondary)
                         Spacer()
                     }
