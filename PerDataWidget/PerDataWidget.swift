@@ -1,8 +1,21 @@
 import SwiftUI
 import WidgetKit
+import AppIntents
 
 var persons: [Person] = []
 
+//struct ConfigurationAppIntent: WidgetConfigurationIntent {
+//    static var title: LocalizedStringResource { "Configuration" }
+//    static var description: IntentDescription { "Choose which month's birthdays to show." }
+//
+//    @Parameter(
+//        title: "Month Offset",
+//        description: "0 = current month, 1 = next month, -1 = previous month",
+//        default: 0
+//    )
+//    var monthOffset: Int
+//}
+//
 struct Provider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> SimpleEntry {
         return SimpleEntry(
@@ -14,7 +27,7 @@ struct Provider: AppIntentTimelineProvider {
 
     func snapshot(for configuration: ConfigurationAppIntent, in context: Context) async -> SimpleEntry {
         let fetched = try? await CloudKitPerson().getAllPersons(NSPredicate(value: true))
-        let birthdays = Self.birthdaysSorted(from: fetched ?? [])
+        let birthdays = Self.birthdaysSorted(from: fetched ?? [], monthOffset: configuration.monthOffset)
 
         return SimpleEntry(date: Date(),
                            configuration: configuration,
@@ -24,7 +37,7 @@ struct Provider: AppIntentTimelineProvider {
     func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<SimpleEntry> {
         // Fetch data once per refresh
         let fetched = try? await CloudKitPerson().getAllPersons(NSPredicate(value: true))
-        let birthdays = Self.birthdaysSorted(from: fetched ?? [])
+        let birthdays = Self.birthdaysSorted(from: fetched ?? [], monthOffset: configuration.monthOffset)
 
         // Align the entry date to the start of the current hour
         let now = Date()
@@ -41,9 +54,13 @@ struct Provider: AppIntentTimelineProvider {
         return Timeline(entries: [entry], policy: .after(nextRefresh))
     }
 
-    private static func birthdaysSorted(from people: [Person]) -> [(name: String, date: Date)] {
+    private static func birthdaysSorted(from people: [Person], monthOffset: Int) -> [(name: String, date: Date)] {
         let cal = Calendar.current
-        let targetMonth = cal.component(.month, from: Date())              //.adding(days: -270))
+        // Compute the target month by applying the offset to the current date
+        let now = Date()
+        let targetDate = cal.date(byAdding: .month, value: monthOffset, to: now) ?? now
+        let targetMonth = cal.component(.month, from: targetDate)
+
         return people
             .filter { cal.component(.month, from: $0.dateOfBirth) == targetMonth }
             .sorted { lhs, rhs in
@@ -77,8 +94,10 @@ struct PerDataWidgetEntryView: View {
 
     @ViewBuilder
     private var mediumView: some View {
-        let month = FormatDateToString(date: entry.date, format: "MMMM", timeZoneIdentifier: "Europe/Oslo")
-        let month1 = FormatDateToString(date: entry.date, format: "MMM", timeZoneIdentifier: "Europe/Oslo")
+        let cal = Calendar.current
+        let headerBaseDate = cal.date(byAdding: .month, value: entry.configuration.monthOffset, to: entry.date) ?? entry.date
+        let month = FormatDateToString(date: headerBaseDate, format: "MMMM", timeZoneIdentifier: "Europe/Oslo")
+        let month1 = FormatDateToString(date: headerBaseDate, format: "MMM", timeZoneIdentifier: "Europe/Oslo")
         HStack(spacing: 0) {
             if family == .systemSmall {
                 Text("\(String(localized: "Birthdays")) \(month1)")

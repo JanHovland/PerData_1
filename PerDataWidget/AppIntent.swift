@@ -12,7 +12,8 @@ struct ConfigurationAppIntent: WidgetConfigurationIntent {
     static var title: LocalizedStringResource { "Configuration" }
     static var description: IntentDescription { "This is an example widget." }
 
-    // An example configurable parameter.
-    @Parameter(title: "Favorite Emoji", default: "😃")
-    var favoriteEmoji: String
+    @Parameter(title: "Month Offset",
+               description: "0 = current month, 1 = next month, -1 = previous month",
+               default: 0)
+    var monthOffset: Int
 }

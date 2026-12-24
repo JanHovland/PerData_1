@@ -85,6 +85,9 @@
         }
       }
     },
+    "0 = current month, 1 = next month, -1 = previous month" : {
+
+    },
     "A new Person" : {
       "localizations" : {
         "nb" : {
@@ -596,6 +599,7 @@
       }
     },
     "Favorite Emoji" : {
+      "extractionState" : "stale",
       "localizations" : {
         "nb" : {
           "stringUnit" : {
@@ -944,6 +948,9 @@
           }
         }
       }
+    },
+    "Month Offset" : {
+
     },
     "more" : {
       "localizations" : {
