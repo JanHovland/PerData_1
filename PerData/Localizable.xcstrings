@@ -85,9 +85,6 @@
         }
       }
     },
-    "0 = current month, 1 = next month, -1 = previous month" : {
-
-    },
     "A new Person" : {
       "localizations" : {
         "nb" : {
@@ -158,12 +155,32 @@
         }
       }
     },
+    "April" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "April"
+          }
+        }
+      }
+    },
     "aug" : {
       "localizations" : {
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "aug"
+          }
+        }
+      }
+    },
+    "August" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "August"
           }
         }
       }
@@ -378,16 +395,6 @@
         }
       }
     },
-    "Configuration" : {
-      "localizations" : {
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konfigurering"
-          }
-        }
-      }
-    },
     "Confirm delete" : {
       "localizations" : {
         "nb" : {
@@ -448,6 +455,16 @@
         }
       }
     },
+    "December" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desember"
+          }
+        }
+      }
+    },
     "Delete a cabin" : {
       "localizations" : {
         "nb" : {
@@ -494,6 +511,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avdød"
+          }
+        }
+      }
+    },
+    "Display information for a selected month." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis informasjon for en valgt måned."
           }
         }
       }
@@ -598,23 +625,22 @@
         }
       }
     },
-    "Favorite Emoji" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Emoji favoritt"
-          }
-        }
-      }
-    },
     "feb" : {
       "localizations" : {
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "feb"
+          }
+        }
+      }
+    },
+    "February" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Februar"
           }
         }
       }
@@ -779,6 +805,16 @@
         }
       }
     },
+    "January" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Januar"
+          }
+        }
+      }
+    },
     "Json backup person" : {
       "localizations" : {
         "nb" : {
@@ -809,12 +845,32 @@
         }
       }
     },
+    "July" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juli"
+          }
+        }
+      }
+    },
     "jun" : {
       "localizations" : {
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "jn"
+          }
+        }
+      }
+    },
+    "June" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juni"
           }
         }
       }
@@ -869,12 +925,32 @@
         }
       }
     },
+    "March" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mars"
+          }
+        }
+      }
+    },
     "may" : {
       "localizations" : {
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "mai"
+          }
+        }
+      }
+    },
+    "May" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mai"
           }
         }
       }
@@ -949,8 +1025,25 @@
         }
       }
     },
-    "Month Offset" : {
-
+    "Month" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moned"
+          }
+        }
+      }
+    },
+    "Monthly Widget" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Månedlig widget"
+          }
+        }
+      }
     },
     "more" : {
       "localizations" : {
@@ -1042,6 +1135,16 @@
         }
       }
     },
+    "November" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "November"
+          }
+        }
+      }
+    },
     "Number of persons saved/modified from the Json backup file: %lld" : {
       "localizations" : {
         "nb" : {
@@ -1068,6 +1171,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "okt"
+          }
+        }
+      }
+    },
+    "October" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oktober"
           }
         }
       }
@@ -1222,12 +1335,32 @@
         }
       }
     },
+    "Select Month" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velg måned"
+          }
+        }
+      }
+    },
     "Select profile image" : {
       "localizations" : {
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "velg profil bilde"
+          }
+        }
+      }
+    },
+    "Select the month to display in the widget." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velg måneden som skal vises i widgeten."
           }
         }
       }
@@ -1248,6 +1381,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sep"
+          }
+        }
+      }
+    },
+    "September" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "September"
           }
         }
       }
@@ -1468,16 +1611,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tabellen userRecord i CloudKit er fremdeles tom.\nPrøv igjen om en liten stund."
-          }
-        }
-      }
-    },
-    "This is an example widget." : {
-      "localizations" : {
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dette er et eksempel på en widget"
           }
         }
       }

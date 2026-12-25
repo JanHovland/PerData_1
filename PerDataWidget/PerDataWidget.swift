@@ -4,18 +4,6 @@ import AppIntents
 
 var persons: [Person] = []
 
-//struct ConfigurationAppIntent: WidgetConfigurationIntent {
-//    static var title: LocalizedStringResource { "Configuration" }
-//    static var description: IntentDescription { "Choose which month's birthdays to show." }
-//
-//    @Parameter(
-//        title: "Month Offset",
-//        description: "0 = current month, 1 = next month, -1 = previous month",
-//        default: 0
-//    )
-//    var monthOffset: Int
-//}
-//
 struct Provider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> SimpleEntry {
         return SimpleEntry(
@@ -25,9 +13,11 @@ struct Provider: AppIntentTimelineProvider {
         )
     }
 
+
     func snapshot(for configuration: ConfigurationAppIntent, in context: Context) async -> SimpleEntry {
         let fetched = try? await CloudKitPerson().getAllPersons(NSPredicate(value: true))
-        let birthdays = Self.birthdaysSorted(from: fetched ?? [], monthOffset: configuration.monthOffset)
+//        let birthdays = Self.birthdaysSorted(from: fetched ?? [], monthOffset: configuration.monthOffset)
+        let birthdays = Self.birthdaysSorted(from: fetched ?? [])
 
         return SimpleEntry(date: Date(),
                            configuration: configuration,
@@ -37,7 +27,8 @@ struct Provider: AppIntentTimelineProvider {
     func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<SimpleEntry> {
         // Fetch data once per refresh
         let fetched = try? await CloudKitPerson().getAllPersons(NSPredicate(value: true))
-        let birthdays = Self.birthdaysSorted(from: fetched ?? [], monthOffset: configuration.monthOffset)
+//        let birthdays = Self.birthdaysSorted(from: fetched ?? [], monthOffset: configuration.monthOffset)
+        let birthdays = Self.birthdaysSorted(from: fetched ?? [])
 
         // Align the entry date to the start of the current hour
         let now = Date()
@@ -54,11 +45,12 @@ struct Provider: AppIntentTimelineProvider {
         return Timeline(entries: [entry], policy: .after(nextRefresh))
     }
 
-    private static func birthdaysSorted(from people: [Person], monthOffset: Int) -> [(name: String, date: Date)] {
+//    private static func birthdaysSorted(from people: [Person], monthOffset: Int) -> [(name: String, date: Date)] {
+    private static func birthdaysSorted(from people: [Person]) -> [(name: String, date: Date)] {
         let cal = Calendar.current
         // Compute the target month by applying the offset to the current date
         let now = Date()
-        let targetDate = cal.date(byAdding: .month, value: monthOffset, to: now) ?? now
+        let targetDate = cal.date(byAdding: .month, value: 0, to: now) ?? now
         let targetMonth = cal.component(.month, from: targetDate)
 
         return people
@@ -95,7 +87,8 @@ struct PerDataWidgetEntryView: View {
     @ViewBuilder
     private var mediumView: some View {
         let cal = Calendar.current
-        let headerBaseDate = cal.date(byAdding: .month, value: entry.configuration.monthOffset, to: entry.date) ?? entry.date
+//        let headerBaseDate = cal.date(byAdding: .month, value: entry.configuration.monthOffset, to: entry.date) ?? entry.date
+        let headerBaseDate = cal.date(byAdding: .month, value: 0, to: entry.date) ?? entry.date
         let month = FormatDateToString(date: headerBaseDate, format: "MMMM", timeZoneIdentifier: "Europe/Oslo")
         let month1 = FormatDateToString(date: headerBaseDate, format: "MMM", timeZoneIdentifier: "Europe/Oslo")
         HStack(spacing: 0) {
@@ -183,22 +176,38 @@ struct PerDataWidgetEntryView: View {
 
 }
 
+//struct PerDataWidget: Widget {
+//    let kind: String = "PerDataWidget"
+//
+//    var body: some WidgetConfiguration {
+//        AppIntentConfiguration(kind: kind,
+//                               intent: ConfigurationAppIntent.self,
+//                               provider: Provider())
+//        { entry in PerDataWidgetEntryView(entry: entry) }
+//            .supportedFamilies(
+//                [.systemSmall,
+//                 .systemMedium,
+//                 .systemLarge]
+//            )
+//    }
+//}
+
 struct PerDataWidget: Widget {
-    let kind: String = "PerDataWidget"
 
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: kind,
-                               intent: ConfigurationAppIntent.self,
-                               provider: Provider())
-        { entry in PerDataWidgetEntryView(entry: entry) }
-            .supportedFamilies(
-                [.systemSmall,
-                 .systemMedium,
-                 .systemLarge]
-            )
+
+        AppIntentConfiguration(
+            kind: "PerDataWidget",
+            intent: ConfigurationAppIntent.self,
+            provider: Provider()
+        ) { entry in
+
+            PerDataWidgetEntryView(entry: entry)
+        }
+        .configurationDisplayName("Monthly Widget")
+        .description("Display information for a selected month.")
     }
 }
-
 func getMonthName(month: Int) -> String {
     var components = DateComponents()
     components.month = month
