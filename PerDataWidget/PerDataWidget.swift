@@ -16,8 +16,12 @@ struct Provider: AppIntentTimelineProvider {
 
     func snapshot(for configuration: ConfigurationAppIntent, in context: Context) async -> SimpleEntry {
         let fetched = try? await CloudKitPerson().getAllPersons(NSPredicate(value: true))
-//        let birthdays = Self.birthdaysSorted(from: fetched ?? [], monthOffset: configuration.monthOffset)
-        let birthdays = Self.birthdaysSorted(from: fetched ?? [])
+        
+        
+        let m = Int(configuration.month.rawValue) ?? 1
+        
+        let birthdays = Self.birthdaysSorted(from: fetched ?? [], month: configuration.month.monthNumber)
+//        let birthdays = Self.birthdaysSorted(from: fetched ?? [])
 
         return SimpleEntry(date: Date(),
                            configuration: configuration,
@@ -26,13 +30,21 @@ struct Provider: AppIntentTimelineProvider {
 
     func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<SimpleEntry> {
         // Fetch data once per refresh
+        
+        
+        let m = configuration.month.monthNumber
+        
+        
         let fetched = try? await CloudKitPerson().getAllPersons(NSPredicate(value: true))
-//        let birthdays = Self.birthdaysSorted(from: fetched ?? [], monthOffset: configuration.monthOffset)
-        let birthdays = Self.birthdaysSorted(from: fetched ?? [])
+        let birthdays = Self.birthdaysSorted(from: fetched ?? [], month: configuration.month.monthNumber)
+//        let birthdays = Self.birthdaysSorted(from: fetched ?? [])
 
         // Align the entry date to the start of the current hour
         let now = Date()
         let startOfHour = Calendar.current.dateInterval(of: .hour, for: now)?.start ?? now
+        
+        
+       
 
         // Create a single entry for the current hour
         let entry = SimpleEntry(date: startOfHour,
@@ -45,16 +57,19 @@ struct Provider: AppIntentTimelineProvider {
         return Timeline(entries: [entry], policy: .after(nextRefresh))
     }
 
-//    private static func birthdaysSorted(from people: [Person], monthOffset: Int) -> [(name: String, date: Date)] {
-    private static func birthdaysSorted(from people: [Person]) -> [(name: String, date: Date)] {
-        let cal = Calendar.current
+    private static func birthdaysSorted(from people: [Person], month: Int) -> [(name: String, date: Date)] {
+//    private static func birthdaysSorted(from people: [Person]) -> [(name: String, date: Date)] {
+        
+//       let cal = Calendar.current
         // Compute the target month by applying the offset to the current date
-        let now = Date()
-        let targetDate = cal.date(byAdding: .month, value: 0, to: now) ?? now
-        let targetMonth = cal.component(.month, from: targetDate)
+//        let now = Date()
+//        let targetDate = cal.date(byAdding: .month, value: 0, to: now) ?? now
+//        let targetMonth = month // cal.component(.month, from: targetDate)
 
         return people
-            .filter { cal.component(.month, from: $0.dateOfBirth) == targetMonth }
+//            .filter { cal.component(.month, from: $0.dateOfBirth) == month }
+//            .filter { cal.component(.month, from: (Int(getMonth(date: $0.dateOfBirth))) == month }
+//            .filter {Int($0.dateMonthDay.suffix(2)) == month}
             .sorted { lhs, rhs in
                 if lhs.dateMonthDay != rhs.dateMonthDay {
                     return lhs.dateMonthDay < rhs.dateMonthDay
@@ -206,6 +221,7 @@ struct PerDataWidget: Widget {
         }
         .configurationDisplayName("Monthly Widget")
         .description("Display information for a selected month.")
+        
     }
 }
 func getMonthName(month: Int) -> String {
@@ -226,4 +242,14 @@ func age(birthday: Date) -> Int {
     let yearNow = Calendar.current.component(.year, from: Date())
     let yearBirth = Calendar.current.component(.year, from: birthday)
     return yearNow - yearBirth
+}
+
+func getMonth(from date: Date, timeZone: TimeZone) -> Int {
+    var calendar = Calendar.current
+    calendar.timeZone = timeZone
+    return calendar.component(.month, from: date)
+}
+
+func getMonth(date: Date) -> Int {
+    Calendar.current.component(.month, from: date)
 }

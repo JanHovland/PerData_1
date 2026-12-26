@@ -15,7 +15,7 @@ struct ConfigurationAppIntent: WidgetConfigurationIntent {
         "Select the month to display in the widget."
     )
 
-    @Parameter(title: "Month", default: .january)
+    @Parameter(title: "Month", default: .july)
     var month: MonthOption
 
 //    static var parameterSummary: some ParameterSummary {
