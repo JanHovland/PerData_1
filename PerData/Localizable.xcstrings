@@ -53,6 +53,22 @@
         }
       }
     },
+    "%@ %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$lld"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$lld"
+          }
+        }
+      }
+    },
     "%lld %@" : {
       "localizations" : {
         "en" : {
@@ -1611,6 +1627,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tabellen userRecord i CloudKit er fremdeles tom.\nPrøv igjen om en liten stund."
+          }
+        }
+      }
+    },
+    "This month" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne måneden"
           }
         }
       }

@@ -10,6 +10,7 @@ import SwiftUI
 
 enum MonthOption: String, AppEnum {
 
+    case now
     case january
     case february
     case march
@@ -29,6 +30,7 @@ enum MonthOption: String, AppEnum {
 
     static var caseDisplayRepresentations: [MonthOption: DisplayRepresentation] {
         [
+            .now: DisplayRepresentation(title: LocalizedStringResource("This month")),
             .january: DisplayRepresentation(title: LocalizedStringResource("January")),
             .february: DisplayRepresentation(title: LocalizedStringResource("February")),
             .march: DisplayRepresentation(title: LocalizedStringResource("March")),
@@ -46,6 +48,7 @@ enum MonthOption: String, AppEnum {
 
     var monthNumber: Int {
         switch self {
+        case .now: 0
         case .january: 1
         case .february: 2
         case .march: 3
@@ -60,5 +63,23 @@ enum MonthOption: String, AppEnum {
         case .december: 12
         }
     }
+  
+   
 }
+ 
+var monthName: [String] = [
+    String(localized: "This month"),
+    String(localized: "January"),
+    String(localized: "February"),
+    String(localized: "March"),
+    String(localized: "April"),
+    String(localized: "May"),
+    String(localized: "June"),
+    String(localized: "July"),
+    String(localized: "August"),
+    String(localized: "September"),
+    String(localized: "October"),
+    String(localized: "November"),
+    String(localized: "December")
+]
 
