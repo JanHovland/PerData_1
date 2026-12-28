@@ -70,3 +70,36 @@ extension View {
         )
     }
 }
+
+extension StringProtocol {
+    var firstUppercased: String { prefix(1).uppercased() + dropFirst() }
+    var firstLowercased: String { prefix(1).lowercased() + dropFirst() }
+}
+
+/// Finn et tegn i en streng:
+///    let greeting = "16:31"
+///    let a = greeting[0] ----> "1"
+///    let b = greeting[1] ----> "6"
+///    let c = greeting[2]  ----> ":"
+///    let d = greeting[3] ----> "3"
+///    let e = greeting[4] ----> "1"
+extension String {
+    subscript(i: Int) -> String {
+        String(self[index(startIndex, offsetBy: i)])
+    }
+}
+
+extension String {
+    var minutesSinceMidnight: Int? {
+        let components = split(separator: ":")
+
+        guard components.count == 2,
+              let hours = Int(components[0]),
+              let minutes = Int(components[1])
+        else {
+            return nil
+        }
+
+        return hours * 60 + minutes
+    }
+}

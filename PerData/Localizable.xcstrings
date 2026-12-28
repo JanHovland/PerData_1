@@ -53,6 +53,16 @@
         }
       }
     },
+    "%@ %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@."
+          }
+        }
+      }
+    },
     "%@ %lld" : {
       "localizations" : {
         "en" : {
@@ -68,6 +78,9 @@
           }
         }
       }
+    },
+    "%lld" : {
+
     },
     "%lld %@" : {
       "localizations" : {
@@ -1636,7 +1649,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Denne måneden"
+            "value" : "Inneværende måned"
           }
         }
       }

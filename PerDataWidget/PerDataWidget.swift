@@ -116,7 +116,7 @@ struct PerDataWidgetEntryView: View {
                         return selected
                     }
                 }()
-                Text("\(String(localized: "Birthdays in")) \(monthName[m])")
+            Text("\(String(localized: "Birthdays in")) \(monthName[m].firstLowercased).")
                     .font(.headline)
         }
         if entry.birthdays.isEmpty {
@@ -125,7 +125,12 @@ struct PerDataWidgetEntryView: View {
                 .foregroundStyle(.secondary)
         } else {
             // Show up to 4 names to fit in small widgets
-            ForEach(entry.birthdays.prefix(4), id: \.name) { item in
+            
+            Text("\(entry.birthdays.count)")
+            
+            
+//            ForEach(entry.birthdays.prefix(4), id: \.name) { item in
+                ForEach(entry.birthdays.prefix(entry.birthdays.count), id: \.name) { item in
                 let a = FormatDateToString(date: item.date,
                                            format: "dd",
                                            timeZoneIdentifier: "Europe/Oslo")
