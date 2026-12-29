@@ -172,9 +172,11 @@ struct toDoView: View {
      59. 🟢 PerDataWidget():
             🟢 Legg valgbar måned
             🟢 Inneværende måned
-     60. 🔴 .
-            🔴 .
+     60. 🟢 Endre engelsk navn fra PerData til "Mitt folk"
+            🟢 Implementert
      61.  🔴 .
+            🔴 .
+     62.  🔴 .
             🔴 .
     
     

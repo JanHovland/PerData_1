@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 70;
+	objectVersion = 76;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -19,8 +19,6 @@
 		DB169B1030BF1E4300037233 /* Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB759E152CBD6A8E00DB67E8 /* Extension.swift */; };
 		DB34D0C530B6E3B4005B6386 /* Post.txt in Resources */ = {isa = PBXBuildFile; fileRef = DB34D0C430B6E3B4005B6386 /* Post.txt */; };
 		DB34D0C730B6EDFC005B6386 /* Postnummer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB34D0C630B6EDFC005B6386 /* Postnummer.swift */; };
-		DB3771C530D922340012452E /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DB3771C430D922340012452E /* Localizable.xcstrings */; };
-		DB3771E130DAFA780012452E /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DB3771C430D922340012452E /* Localizable.xcstrings */; };
 		DB3AA39D27392D65008B2FDF /* UpdatePersonsFromJsonBackupFileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB3AA39C27392D65008B2FDF /* UpdatePersonsFromJsonBackupFileView.swift */; };
 		DB3AA39F27392ED1008B2FDF /* UpdatePersonsFromJsonBackupFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB3AA39E27392ED1008B2FDF /* UpdatePersonsFromJsonBackupFile.swift */; };
 		DB4BBA282748259500771D7A /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB4BBA272748259500771D7A /* SignInView.swift */; };
@@ -115,7 +113,6 @@
 		DB0AD8A02751870500A3F8C3 /* BackupUserRecordsToJsonBackupFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupUserRecordsToJsonBackupFile.swift; sourceTree = "<group>"; };
 		DB34D0C430B6E3B4005B6386 /* Post.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Post.txt; sourceTree = "<group>"; };
 		DB34D0C630B6EDFC005B6386 /* Postnummer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Postnummer.swift; sourceTree = "<group>"; };
-		DB3771C430D922340012452E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		DB3AA39C27392D65008B2FDF /* UpdatePersonsFromJsonBackupFileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePersonsFromJsonBackupFileView.swift; sourceTree = "<group>"; };
 		DB3AA39E27392ED1008B2FDF /* UpdatePersonsFromJsonBackupFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePersonsFromJsonBackupFile.swift; sourceTree = "<group>"; };
 		DB4BBA272748259500771D7A /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
@@ -189,6 +186,15 @@
 			);
 			target = DB95CDE830B9956600B21F2A /* PerDataWidgetExtension */;
 		};
+		DBF1A3B330E3CDDE008CF91F /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				/Localized/en.lproj/InfoPlist.strings,
+				/Localized/nb.lproj/InfoPlist.strings,
+				Localizable.xcstrings,
+			);
+			target = DB95CDE830B9956600B21F2A /* PerDataWidgetExtension */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -197,6 +203,7 @@
 		DB95CDEE30B9956600B21F2A /* PerDataWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (DB95CDFB30B9956700B21F2A /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = PerDataWidget; sourceTree = "<group>"; };
 		DBD23E552CC39D7A0042CB18 /* Script */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Script; sourceTree = "<group>"; };
 		DBD4AA9030A1D255007C8F88 /* Schema */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Schema; sourceTree = "<group>"; };
+		DBF1A3B230E3CDC8008CF91F /* Localization */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (DBF1A3B330E3CDDE008CF91F /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Localization; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -407,6 +414,7 @@
 		DBE25B5B270C556200AE255B /* PerData */ = {
 			isa = PBXGroup;
 			children = (
+				DBF1A3B230E3CDC8008CF91F /* Localization */,
 				DBE25B60270C556400AE255B /* Assets.xcassets */,
 				DB81CA762742755D00E69D57 /* Cabin */,
 				DBA02DCC273070A00090D36C /* Cloud Helper */,
@@ -418,7 +426,6 @@
 				DB01A8312726C05A007721E1 /* Info.plist */,
 				DB3AA3992737E9B1008B2FDF /* Json */,
 				DBB872DD2716C70F00A3516B /* Launch Screen.storyboard */,
-				DB3771C430D922340012452E /* Localizable.xcstrings */,
 				DB81CA712742746600E69D57 /* Mail */,
 				DB8476DF270F672D007D3E18 /* Model */,
 				DBE25B6A270C55B500AE255B /* PerData.entitlements */,
@@ -497,6 +504,7 @@
 				DB83A9A930AE117700E4FECB /* Backup */,
 				DB95CDE230B9944200B21F2A /* Tricks & help */,
 				DBD23E552CC39D7A0042CB18 /* Script */,
+				DBF1A3B230E3CDC8008CF91F /* Localization */,
 			);
 			name = PerData;
 			productName = PerData;
@@ -522,7 +530,6 @@
 				};
 			};
 			buildConfigurationList = DBE25B54270C556200AE255B /* Build configuration list for PBXProject "PerData" */;
-			compatibilityVersion = "Xcode 13.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -531,6 +538,7 @@
 				nb,
 			);
 			mainGroup = DBE25B50270C556200AE255B;
+			preferredProjectObjectVersion = 55;
 			productRefGroup = DBE25B5A270C556200AE255B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -546,7 +554,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DB3771E130DAFA780012452E /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -557,7 +564,6 @@
 				DBB872DE2716C70F00A3516B /* Launch Screen.storyboard in Resources */,
 				DB34D0C530B6E3B4005B6386 /* Post.txt in Resources */,
 				DBE25B64270C556400AE255B /* Preview Assets.xcassets in Resources */,
-				DB3771C530D922340012452E /* Localizable.xcstrings in Resources */,
 				DBE25B61270C556400AE255B /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
