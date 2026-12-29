@@ -3,10 +3,11 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 76;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DB011FCC30E426FE00900AA2 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = DB011FCB30E426FE00900AA2 /* Launch Screen.storyboard */; };
 		DB027E0C30B5DDF5008A5529 /* ZipCodeZoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB027E0B30B5DDF5008A5529 /* ZipCodeZoom.swift */; };
 		DB0708F127293F97001B3BBA /* PersonUpdateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0708F027293F97001B3BBA /* PersonUpdateView.swift */; };
 		DB0AD89F275185D600A3F8C3 /* BackupUserRecordsToJsonBackupFileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0AD89E275185D600A3F8C3 /* BackupUserRecordsToJsonBackupFileView.swift */; };
@@ -59,7 +60,6 @@
 		DBB366AD274E6C39001CB47A /* BackupPersonsToJsonBackupFileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB366AC274E6C39001CB47A /* BackupPersonsToJsonBackupFileView.swift */; };
 		DBB366AF274E6CB3001CB47A /* BackupPersonsToJsonBackupFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB366AE274E6CB3001CB47A /* BackupPersonsToJsonBackupFile.swift */; };
 		DBB4B38527141B9D00618F17 /* CloudPersonHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB4B38427141B9D00618F17 /* CloudPersonHelper.swift */; };
-		DBB872DE2716C70F00A3516B /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = DBB872DD2716C70F00A3516B /* Launch Screen.storyboard */; };
 		DBB952AD2752216C009A0181 /* UpdateUserRecordsFromJsonBackupFileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB952AC2752216C009A0181 /* UpdateUserRecordsFromJsonBackupFileView.swift */; };
 		DBB952AF275221AD009A0181 /* UpdateUserRecordsFromJsonBackupFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB952AE275221AD009A0181 /* UpdateUserRecordsFromJsonBackupFile.swift */; };
 		DBC89AFC30B03D9300C4AC3A /* Enum.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBC89AFB30B03D9300C4AC3A /* Enum.swift */; };
@@ -106,6 +106,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		DB011FCA30E426FE00900AA2 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = "Base.lproj/Launch Screen.storyboard"; sourceTree = "<group>"; };
+		DB011FCD30E426FE00900AA2 /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = "mul.lproj/Launch Screen.xcstrings"; sourceTree = "<group>"; };
 		DB01A8312726C05A007721E1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		DB027E0B30B5DDF5008A5529 /* ZipCodeZoom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZipCodeZoom.swift; sourceTree = "<group>"; };
 		DB0708F027293F97001B3BBA /* PersonUpdateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonUpdateView.swift; sourceTree = "<group>"; };
@@ -154,7 +156,6 @@
 		DBB366AC274E6C39001CB47A /* BackupPersonsToJsonBackupFileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupPersonsToJsonBackupFileView.swift; sourceTree = "<group>"; };
 		DBB366AE274E6CB3001CB47A /* BackupPersonsToJsonBackupFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupPersonsToJsonBackupFile.swift; sourceTree = "<group>"; };
 		DBB4B38427141B9D00618F17 /* CloudPersonHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPersonHelper.swift; sourceTree = "<group>"; };
-		DBB872DD2716C70F00A3516B /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
 		DBB952AC2752216C009A0181 /* UpdateUserRecordsFromJsonBackupFileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateUserRecordsFromJsonBackupFileView.swift; sourceTree = "<group>"; };
 		DBB952AE275221AD009A0181 /* UpdateUserRecordsFromJsonBackupFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateUserRecordsFromJsonBackupFile.swift; sourceTree = "<group>"; };
 		DBC89AFB30B03D9300C4AC3A /* Enum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Enum.swift; sourceTree = "<group>"; };
@@ -189,8 +190,6 @@
 		DBF1A3B330E3CDDE008CF91F /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				/Localized/en.lproj/InfoPlist.strings,
-				/Localized/nb.lproj/InfoPlist.strings,
 				Localizable.xcstrings,
 			);
 			target = DB95CDE830B9956600B21F2A /* PerDataWidgetExtension */;
@@ -425,7 +424,7 @@
 				DB81CA7B2742763900E69D57 /* Hud */,
 				DB01A8312726C05A007721E1 /* Info.plist */,
 				DB3AA3992737E9B1008B2FDF /* Json */,
-				DBB872DD2716C70F00A3516B /* Launch Screen.storyboard */,
+				DB011FCB30E426FE00900AA2 /* Launch Screen.storyboard */,
 				DB81CA712742746600E69D57 /* Mail */,
 				DB8476DF270F672D007D3E18 /* Model */,
 				DBE25B6A270C55B500AE255B /* PerData.entitlements */,
@@ -530,6 +529,7 @@
 				};
 			};
 			buildConfigurationList = DBE25B54270C556200AE255B /* Build configuration list for PBXProject "PerData" */;
+			compatibilityVersion = "Xcode 13.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -538,7 +538,6 @@
 				nb,
 			);
 			mainGroup = DBE25B50270C556200AE255B;
-			preferredProjectObjectVersion = 55;
 			productRefGroup = DBE25B5A270C556200AE255B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -561,7 +560,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DBB872DE2716C70F00A3516B /* Launch Screen.storyboard in Resources */,
+				DB011FCC30E426FE00900AA2 /* Launch Screen.storyboard in Resources */,
 				DB34D0C530B6E3B4005B6386 /* Post.txt in Resources */,
 				DBE25B64270C556400AE255B /* Preview Assets.xcassets in Resources */,
 				DBE25B61270C556400AE255B /* Assets.xcassets in Resources */,
@@ -658,6 +657,18 @@
 			targetProxy = DB95CDF830B9956700B21F2A /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		DB011FCB30E426FE00900AA2 /* Launch Screen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				DB011FCA30E426FE00900AA2 /* Base */,
+				DB011FCD30E426FE00900AA2 /* mul */,
+			);
+			name = "Launch Screen.storyboard";
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		DB95CDFD30B9956700B21F2A /* Debug */ = {
