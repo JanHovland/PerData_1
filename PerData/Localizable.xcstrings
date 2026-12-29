@@ -60,6 +60,12 @@
             "state" : "new",
             "value" : "%1$@ %2$@."
           }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@."
+          }
         }
       }
     },
@@ -79,8 +85,25 @@
         }
       }
     },
+    "%@." : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@."
+          }
+        }
+      }
+    },
     "%lld" : {
-
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
     },
     "%lld %@" : {
       "localizations" : {
@@ -1079,7 +1102,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "mer"
+            "value" : "flere"
           }
         }
       }
@@ -1880,6 +1903,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kvinne"
+          }
+        }
+      }
+    },
+    "year" : {
+      "localizations" : {
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "år"
           }
         }
       }

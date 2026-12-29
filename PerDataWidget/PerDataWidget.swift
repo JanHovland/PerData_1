@@ -116,21 +116,34 @@ struct PerDataWidgetEntryView: View {
                         return selected
                     }
                 }()
-            Text("\(String(localized: "Birthdays in")) \(monthName[m].firstLowercased).")
+            if family == .systemSmall {
+                Text("\(monthName[m]).")
                     .font(.headline)
+            } else {
+                Text("\(String(localized: "Birthdays in")) \(monthName[m].firstLowercased).")
+                    .font(.headline)
+            }
         }
         if entry.birthdays.isEmpty {
             Text("No birthdays")
                 .font(family == .systemSmall ? .footnote : .headline)
                 .foregroundStyle(.secondary)
         } else {
-            // Show up to 4 names to fit in small widgets
+            // Decide how many items to show per family
+            let maxInFamily: Int = {
+                switch family {
+                case .systemSmall:
+                    return 4
+                case .systemMedium:
+                    return 4
+                case .systemLarge:
+                    return 14
+                default:
+                    return 4
+                }
+            }()
             
-            Text("\(entry.birthdays.count)")
-            
-            
-//            ForEach(entry.birthdays.prefix(4), id: \.name) { item in
-                ForEach(entry.birthdays.prefix(entry.birthdays.count), id: \.name) { item in
+            ForEach(entry.birthdays.prefix(maxInFamily), id: \.name) { item in
                 let a = FormatDateToString(date: item.date,
                                            format: "dd",
                                            timeZoneIdentifier: "Europe/Oslo")
@@ -156,12 +169,15 @@ struct PerDataWidgetEntryView: View {
                 // aligns elementene i en linje med linjen under.
                 //
 
-                if family == .systemMedium || family == .systemLarge {
+                switch family {
+                case .systemMedium,
+                     .systemLarge:
                     Grid {
                         GridRow {
                             Text("\(item.name)")
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                            let y = String(localized: (calculatedAge <= 1) ? String.LocalizationValue("year") : String.LocalizationValue("years"))
+                            let yKey: LocalizedStringResource = calculatedAge <= 1 ? "year" : "years"
+                            let y = String(localized: yKey)
                             Text("\(calculatedAge) \(y)")
                                 .frame(maxWidth: .infinity, alignment: .center)
                             Text(UIDevice.isIpad ? e : d)
@@ -169,7 +185,7 @@ struct PerDataWidgetEntryView: View {
                         }
                     }
                     .font(.footnote)
-                } else if family == .systemSmall {
+                case .systemSmall:
                     Grid {
                         GridRow {
                             Text("\(item.name)")
@@ -179,20 +195,23 @@ struct PerDataWidgetEntryView: View {
                         }
                     }
                     .font(.system(size: 12))
+                default:
+                    Grid {
+                        GridRow {
+                            Text("\(item.name)")
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            Text(UIDevice.isIpad ? f : f)
+                                .frame(maxWidth: .infinity, alignment: .trailing)
+                        }
+                    }
+                    .font(.footnote)
                 }
             }
-            if family == .systemMedium || family == .systemSmall {
-                if entry.birthdays.count > 3 {
-                    Text("+\(entry.birthdays.count - 3) \(String(localized: "more"))")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-            } else if family == .systemLarge {
-                if entry.birthdays.count > 12 {
-                    Text("+\(entry.birthdays.count - 12) \(String(localized: "more"))")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
+            let remaining = entry.birthdays.count - maxInFamily
+            if remaining > 0 {
+                Text("+\(remaining) \(String(localized: "more"))")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
         }
         Spacer(minLength: 0)
@@ -216,7 +235,8 @@ struct PerDataWidget: Widget {
         .supportedFamilies(
             [.systemSmall,
              .systemMedium,
-             .systemLarge]
+             .systemLarge,
+            ]
         )
         
     }
