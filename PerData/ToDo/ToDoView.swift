@@ -169,8 +169,9 @@ struct toDoView: View {
      58. 🟢 CabinReservationView():
             🟢 Endre skjermbildet.
             🟢 Slette en reservasjon på oversikten
-     59. 🔴 PerDataWidget():
-            🔴 Legg valgbar måned
+     59. 🟢 PerDataWidget():
+            🟢 Legg valgbar måned
+            🟢 Inneværende måned
      60. 🔴 .
             🔴 .
      61.  🔴 .
